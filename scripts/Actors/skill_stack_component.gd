@@ -1,5 +1,11 @@
 extends Node2D
 
+# TODO: Add spell counts/limited uses
+# TODO: Tweak automatic usage to first require manual usage of skill
+# TODO: Add automatic usage for manually attacking/getting hurt
+# TODO: Rework reload to move spells in hand to the bottom of bag
+# FIXME: Remove stack parts of the stack component. Hell, maybe rename it to "Magic component"
+
 class_name SkillStackComponent
 
 #signal used_skill
@@ -286,6 +292,10 @@ func remove_skill(new_skill: SkillStrategy) -> bool:
 		return false
 
 
+func use_skill(_direction: Vector2i, skill: SkillStrategy):
+	skill.use_skill(grid_entity)
+
+
 func find_skill_by_ID(skill_ID := SkillStrategy.SkillIDs.NONE, group = skills) -> SkillStrategy:
 	for skill in group:
 		if skill.skill_ID == skill_ID and skill_ID != SkillStrategy.SkillIDs.NONE:
@@ -354,7 +364,11 @@ func _draw_skill_into_hand(hand_index: int) -> bool:
 	if deck.is_empty() or hand_index >= hand.size():
 		return false
 	else:
-		hand[hand_index] = deck.pop_front()
+		var new_skill = deck.pop_front() as SkillStrategy
+		match new_skill.automatic_mode:
+			SkillStrategy.AutomaticMode.AUTO_MOVE:
+				grid_entity.walked.connect(use_skill.bind(new_skill))
+		hand[hand_index] = new_skill
 		if not hand[hand_index].is_connected("gained_status", _on_gained_status):
 			hand[hand_index].connect("gained_status", _on_gained_status)
 		hand[hand_index].on_skill_drawn(grid_entity)

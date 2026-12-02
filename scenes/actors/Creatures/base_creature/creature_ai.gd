@@ -141,7 +141,7 @@ func move_in_direction(moveDirection):
 	if visual:
 		visual.global_position = grid_entity.global_position
 	display.global_position = grid_entity.global_position
-	var move_successful = grid_entity.move(moveDirection, angry_at == null, true)
+	var move_successful = grid_entity.walk(moveDirection, angry_at == null, true)
 	if not move_successful:
 		display.global_position += Vector2(moveDirection) * 25
 

@@ -3,6 +3,7 @@ extends Node2D
 class_name GridEntity
 
 signal grid_entity_initialized
+signal walked(direction: Vector2i)
 signal moved(old_coord: Vector2i, new_coord: Vector2i)
 signal opened_door(cell_coord)
 signal pushed_object(object_coord, direction)
@@ -166,6 +167,13 @@ func move(direction: Vector2i, safe_walk_entities := false, safe_walk_pits := fa
 	else:
 		Tiles.play_walk_sound(new_coords)
 	return true
+
+
+func walk(direction: Vector2i, safe_walk_entities := false, safe_walk_pits := false) -> bool:
+	var move_successful = move(direction, safe_walk_entities, safe_walk_pits)
+	if move_successful:
+		walked.emit(direction)
+	return move_successful
 
 
 func shift(direction: Vector2i) -> bool:

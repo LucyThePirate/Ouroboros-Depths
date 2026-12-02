@@ -117,7 +117,7 @@ func _handle_movement() -> void:
 	var moveDirection = _get_directional_input()
 	if moveDirection:
 		_update_movement_visuals()
-		var move_successful = grid_entity.move(moveDirection, false, true)
+		var move_successful = grid_entity.walk(moveDirection, false, true)
 		if not move_successful:
 			display.global_position += moveDirection * 25
 		#%LastMovedDirection.look_at(%LastMovedDirection.global_position + Vector2(moveDirection))

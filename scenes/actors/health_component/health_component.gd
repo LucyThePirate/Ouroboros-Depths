@@ -90,8 +90,8 @@ func _update_health_bar():
 			%FivesPlace.frame = (health / 5) % 5
 		%FivesControl.visible = (%FivesPlace.frame != 0) and not (missing_health == 0)
 		%OnesControl.visible = (%OnesPlace.frame != 0) and not (missing_health == 0)
-		%FivesPlace.scale = Vector2.ONE
-		%OnesPlace.scale = Vector2.ONE
+		%FivesPlace.scale = Vector2(0.25, 0.25)
+		%OnesPlace.scale = Vector2(0.25, 0.25)
 		if tween:
 			tween.kill()
 		tween = get_tree().create_tween()

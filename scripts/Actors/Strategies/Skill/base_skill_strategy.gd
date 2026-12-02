@@ -12,6 +12,7 @@ const SKILL_DESCRIPTION = preload("uid://bvsqgo23yrgum")
 
 enum SkillRarities { CURSE, COMMON, RARE, RAINBOW }
 enum SkillTypes { DEFAULT, DIRECTIONAL, CURSOR, NULL }  ## This skill is used immediately with no further input.  ## This skill requires a direction to be selected to be used.  ## This skill requires a point on the map to be selected to be used.
+enum AutomaticMode { MANUAL, AUTO_MOVE, AUTO_HURT, AUTO_ATTACK }  ## If not manual, this skill is triggered automatically upon moving, being hurt, or attacking.
 enum SkillIDs {
 	NONE,
 	DASH,
@@ -37,6 +38,7 @@ enum SkillIDs {
 	DIVIDE_N_CONQUER,
 	SHIFT,
 	SPOUT,
+	IMPALE,
 }
 
 @export_category("Base Stats")
@@ -50,6 +52,7 @@ enum SkillIDs {
 @export var rarity := SkillRarities.COMMON
 ## How this skill is used.
 @export var skill_type := SkillTypes.DEFAULT
+@export var automatic_mode := AutomaticMode.MANUAL
 ## (Cursor skills only) whether or not this skill requires the targeted square to be visible
 @export var cursor_requires_sight := true
 @export var stack_size := 1

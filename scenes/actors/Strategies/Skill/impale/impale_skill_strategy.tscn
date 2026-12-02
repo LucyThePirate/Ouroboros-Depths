@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bhpfqggev8w1g"]
+
+[ext_resource type="PackedScene" uid="uid://bcpo4dfcq62k2" path="res://scenes/actors/Strategies/Skill/base_skill_strategy.tscn" id="1_p5hq1"]
+[ext_resource type="Script" uid="uid://ljt41cwkhhd4" path="res://scenes/actors/Strategies/Skill/impale/impale_skill_strategy.gd" id="2_3w7tj"]
+[ext_resource type="Texture2D" uid="uid://drm5k3yo815hu" path="res://textures/ui/Arrow.png" id="3_4wy3u"]
+
+[node name="ImpaleSkillStrategy" unique_id=1163924449 instance=ExtResource("1_p5hq1")]
+script = ExtResource("2_3w7tj")
+skill_ID = 24
+rarity = 2
+skill_type = 1
+usable_on_walls = true
+skill_name = "Impale"
+skill_desc = "The user runs a heavy blade or spear through up to 3 targets, dealing heavy damage."
+
+[node name="Icon" parent="." index="0" unique_id=2096319184]
+texture = ExtResource("3_4wy3u")
