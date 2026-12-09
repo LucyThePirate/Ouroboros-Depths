@@ -32,6 +32,11 @@ layout_mode = 0
 offset_left = 0.0
 offset_right = 144.0
 
+[node name="DashSkillStrategy2" parent="." unique_id=1035145096 instance=ExtResource("6_j6hsg")]
+layout_mode = 0
+offset_left = 0.0
+offset_right = 144.0
+
 [node name="WarpSkillStrategy" parent="." unique_id=982565225 instance=ExtResource("6_ue1ts")]
 layout_mode = 0
 
@@ -47,4 +52,3 @@ layout_mode = 0
 offset_left = 0.0
 offset_right = 144.0
 scale = Vector2(1, 1)
-automatic_mode = 1

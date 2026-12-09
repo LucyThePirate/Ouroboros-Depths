@@ -12,12 +12,12 @@ offset_right = 143.0
 script = ExtResource("1_swfph")
 StompVFX = ExtResource("2_vm8f4")
 note_VFX = ExtResource("4_60mig")
+skill_ID = 3
 priority = -1
 skill_name = "Stomp"
 skill_desc = "You crack the ground with a mighty impact, damaging all creatures around you!
 
 A stomp from a stand-still is weak on its own, but perhaps if you added a bit of momentum behind it..."
-skill_ID = 3
 
 [node name="Icon" parent="." index="0" unique_id=2096319184]
 texture = ExtResource("5_vm8f4")

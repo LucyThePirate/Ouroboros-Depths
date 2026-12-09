@@ -21,31 +21,25 @@ func set_skill(new_skill: SkillStrategy, new_position := IconPositions.HAND):
 	if not new_skill:
 		set_icon_texture(null)
 		set_text("Reload")
-		set_stack_size(0)
 		update_border(null)
 	else:
 		set_icon_texture(new_skill.icon.texture)
-		set_stack_size(new_skill.stack_size)
-		set_count(new_skill.count)
+		set_count(new_skill.current_count)
 		set_text(new_skill.skill_name)
 		update_border(new_skill)
 	match new_position:
 		IconPositions.HAND:
-			%CountLabel.hide()
 			%NameLabel.show()
-			%StackSizeLabel.show()
-		IconPositions.STACK:
-			%CountLabel.hide()
-			%NameLabel.hide()
-			%StackSizeLabel.show()
-		IconPositions.BAG:
 			%CountLabel.show()
+		IconPositions.STACK:
+			%NameLabel.hide()
+			%CountLabel.show()
+		IconPositions.BAG:
 			%NameLabel.show()
-			%StackSizeLabel.hide()
+			%CountLabel.show()
 		IconPositions.METAMORPHOSIS:
-			%CountLabel.hide()
 			%NameLabel.show()
-			%StackSizeLabel.hide()
+			%CountLabel.show()
 
 
 func update_border(skill: SkillStrategy):
@@ -75,23 +69,9 @@ func update_border(skill: SkillStrategy):
 func set_icon_texture(new_icon: Texture2D):
 	if not new_icon:
 		%TextureRect.texture = reload_texture
-		%StackSizeLabel.hide()
+		%CountLabel.hide()
 	else:
 		%TextureRect.texture = new_icon
-
-
-func set_stack_size(new_size := 0, room_left := 999):
-	if new_size == 0:
-		%StackSizeLabel.text = ""
-	else:
-		if room_left == 0:
-			%StackSizeLabel.text = ("[color=red]%s[/color]" % new_size)
-		elif new_size > room_left:
-			%StackSizeLabel.text = (
-				"[pulse freq=2.0 color=orange ease=-2.0][color=yellow]%s[/color][/pulse]" % new_size
-			)
-		else:
-			%StackSizeLabel.text = "%s" % new_size
 
 
 func set_count(new_count := 1):

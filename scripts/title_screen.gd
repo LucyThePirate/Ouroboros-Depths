@@ -161,13 +161,8 @@ func _on_start_run_pressed() -> void:
 		Global.config.set_value("Gameplay", "SelectedDungeon", dungeon_select.current_tab)
 		Global.config.set_value("Gameplay", "SelectedDeck", deck_select.current_tab)
 	Global.config.save(Global.options_file)
-	if dungeon_select.current_tab == 0:
-		requested_mode_switch.emit(ModeSwitcher.Modes.TUTORIAL)
-	elif dungeon_select.current_tab == 1:
-		Global.set_seed(%SeedLineEdit.text)
-		requested_mode_switch.emit(ModeSwitcher.Modes.GAME)
-	else:
-		requested_mode_switch.emit(ModeSwitcher.Modes.ARENA)
+	Global.set_seed(%SeedLineEdit.text)
+	requested_mode_switch.emit(ModeSwitcher.Modes.GAME)
 
 
 func _on_turn_based_options_item_selected(index: int) -> void:

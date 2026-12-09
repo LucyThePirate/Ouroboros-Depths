@@ -85,8 +85,6 @@ func make_plan(grid_entity: GridEntity, angry_at: GridEntity) -> String:
 			if stack_component.can_execute_stack():
 				return "Execute Stack"
 			else:
-				if angry_at:
-					stack_component.reload_deck()
 				return ""
 
 

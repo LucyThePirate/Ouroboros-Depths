@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dwxn1rnoksyaj"]
+
+[ext_resource type="PackedScene" uid="uid://dnf6sqy5t3iq" path="res://scenes/Generation/game_manager.tscn" id="1_jf6p4"]
+[ext_resource type="PackedScene" uid="uid://bd1qo0mjt5eyq" path="res://scenes/Generation/Levels/end_of_the_road_level.tscn" id="2_pm8r6"]
+[ext_resource type="PackedScene" uid="uid://djaq0g3fgdxj" path="res://scenes/Generation/Levels/test_level.tscn" id="3_68ofo"]
+[ext_resource type="PackedScene" uid="uid://ckfxqbg0kndv5" path="res://scenes/Generation/Levels/basic_level.tscn" id="4_lrkjn"]
+
+[node name="TestDungeon" unique_id=1347246317 instance=ExtResource("1_jf6p4")]
+levels = Array[PackedScene]([ExtResource("2_pm8r6"), ExtResource("3_68ofo"), ExtResource("4_lrkjn")])

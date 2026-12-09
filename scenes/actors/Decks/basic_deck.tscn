@@ -17,7 +17,18 @@ layout_mode = 0
 offset_left = 0.0
 offset_right = 144.0
 
+[node name="DashSkillStrategy2" parent="." unique_id=1974758503 instance=ExtResource("1_s3nf8")]
+layout_mode = 0
+offset_left = 0.0
+offset_right = 144.0
+
 [node name="DefendSkillStrategy" parent="." unique_id=736815680 instance=ExtResource("2_eqxyh")]
+layout_mode = 0
+offset_left = -1.0
+offset_right = 143.0
+scale = Vector2(1, 1)
+
+[node name="DefendSkillStrategy2" parent="." unique_id=239261403 instance=ExtResource("2_eqxyh")]
 layout_mode = 0
 offset_left = -1.0
 offset_right = 143.0
@@ -29,6 +40,9 @@ offset_left = 0.0
 offset_right = 144.0
 
 [node name="DarkStarSkillStrategy" parent="." unique_id=106841517 instance=ExtResource("4_c5fl1")]
+layout_mode = 0
+
+[node name="DarkStarSkillStrategy2" parent="." unique_id=1090247748 instance=ExtResource("4_c5fl1")]
 layout_mode = 0
 
 [node name="FortuneCookieSkillStrategy" parent="." unique_id=820831667 instance=ExtResource("7_talk5")]

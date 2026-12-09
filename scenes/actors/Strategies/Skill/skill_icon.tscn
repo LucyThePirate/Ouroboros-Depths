@@ -44,29 +44,6 @@ texture = ExtResource("2_ch6wj")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="CountLabel" type="RichTextLabel" parent="BorderTexture" unique_id=1939386381]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -34.000008
-offset_top = -26.0
-grow_horizontal = 0
-grow_vertical = 0
-mouse_filter = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
-theme_override_fonts/normal_font = ExtResource("2_876ke")
-theme_override_font_sizes/normal_font_size = 26
-text = "x99"
-fit_content = true
-autowrap_mode = 0
-horizontal_alignment = 2
-vertical_alignment = 2
-
 [node name="NameLabel" type="RichTextLabel" parent="BorderTexture" unique_id=414365784]
 unique_name_in_owner = true
 layout_mode = 1
@@ -91,7 +68,7 @@ autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 2
 
-[node name="StackSizeLabel" type="RichTextLabel" parent="BorderTexture" unique_id=165178283]
+[node name="CountLabel" type="RichTextLabel" parent="BorderTexture" unique_id=165178283]
 unique_name_in_owner = true
 layout_mode = 1
 offset_right = 53.0

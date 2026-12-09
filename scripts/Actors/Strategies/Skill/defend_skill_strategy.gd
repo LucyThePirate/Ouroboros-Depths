@@ -25,3 +25,4 @@ func on_skill_queued():
 	new_status.power = 1
 	add_child(new_status)
 	gained_status.emit(new_status)
+	super()

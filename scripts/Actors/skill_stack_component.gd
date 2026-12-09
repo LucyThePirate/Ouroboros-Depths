@@ -23,8 +23,8 @@ signal tried_queueieng(skill_number)
 signal tried_executing
 signal tried_reloading
 
-@export var max_stack_size := 4
-@onready var current_max_stack_size := max_stack_size
+@export var max_uses_per_floor := 4
+@onready var current_max_uses_per_floor := max_uses_per_floor
 @export var hand_size := 4
 @export var turns_to_reload := 5
 var shuffle_turns := 0
@@ -48,7 +48,7 @@ var stack_icons = []
 var skills = []
 var total_skill_count := 0
 var stack = []
-var current_stack_size := 0
+var current_uses_per_floor := 0
 var deck = []
 var hand = []
 var current_skill: SkillStrategy
@@ -118,24 +118,13 @@ func can_queue_skill(skill_number) -> bool:
 	if allow_skill_cramming:
 		if not is_full():
 			return true
-	elif current_stack_size + hand[skill_number].stack_size <= current_max_stack_size:
+	elif current_uses_per_floor + hand[skill_number].uses_per_floor <= current_max_uses_per_floor:
 		return true
 	return false
 
 
 func queue_skill(skill_number) -> bool:
 	if can_queue_skill(skill_number):
-		if (
-			allow_skill_cramming
-			and (current_stack_size + hand[skill_number].stack_size > current_max_stack_size)
-		):
-			# Not enough room, increase max stack size temporarily
-			current_max_stack_size += 1
-			if %SkillCrammed:
-				%SkillCrammed.play()
-			_update_stack_visuals()
-			crammed_skill.emit()
-			return true
 		if %SkillAdded:
 			%SkillAdded.pitch_scale = 0.7 + (0.20 * stack.size())
 			%SkillAdded.play()
@@ -146,15 +135,15 @@ func queue_skill(skill_number) -> bool:
 		if not hand[skill_number]:
 			return false
 		stack.append(hand[skill_number])
-		current_stack_size += hand[skill_number].stack_size
 
 		hand[skill_number].on_skill_queued()
 		_update_stack_visuals()
 		if is_full():
 			stack_full.emit()
-		hand[skill_number] = null
-		if not deck.is_empty():
-			_draw_skill_into_hand(skill_number)
+		if hand[skill_number].current_count <= 0:
+			hand[skill_number] = null
+			if not deck.is_empty():
+				_draw_skill_into_hand(skill_number)
 		_update_hand_visuals()
 		#if hand.all(func(skill): return skill == null):  # Automatically reload when out of skills
 		#reload_deck()
@@ -166,7 +155,7 @@ func queue_skill(skill_number) -> bool:
 
 
 func is_full() -> bool:
-	if current_stack_size >= current_max_stack_size:
+	if current_uses_per_floor >= current_max_uses_per_floor:
 		return true
 	return false
 
@@ -200,8 +189,6 @@ func _handle_stack_execution():
 		%HandCanvasLayer.hide()
 	if stack.is_empty():
 		state = States.IDLE
-		current_max_stack_size = max_stack_size
-		current_stack_size = 0
 		if grid_entity_is_player:
 			%HandCanvasLayer.show()
 		emptied_stack.emit()
@@ -214,7 +201,6 @@ func _handle_stack_execution():
 	if not grid_entity_is_player:
 		await get_tree().create_timer(0.25).timeout
 	current_skill = stack.pop_front() as SkillStrategy
-	current_stack_size -= current_skill.stack_size
 	if not current_skill.is_connected("moved_self", _on_moved_by_skill):
 		current_skill.connect("moved_self", _on_moved_by_skill)
 	#%StackIconHolder.get_child(0).get_child(0).get_child(0).show()
@@ -258,16 +244,9 @@ func _on_gained_status(status: StatusStrategy):
 
 
 func add_skill(new_skill: SkillStrategy):
-	var existing_skill = find_skill_by_ID(new_skill.skill_ID)
-	if existing_skill:
-		existing_skill.count += 1
-		existing_skill.current_count += 1
-		deck.push_back(existing_skill)
-		new_skill.queue_free()
-	else:
-		new_skill.reparent(self)
-		skills.append(new_skill)
-		deck.push_back(new_skill)
+	new_skill.reparent(self)
+	skills.append(new_skill)
+	deck.push_back(new_skill)
 	total_skill_count += 1
 	_update_hand_visuals()
 
@@ -349,9 +328,10 @@ func _shuffle_skills() -> void:
 	hand.fill(null)
 	total_skill_count = 0
 	for skill in skills:
-		for i in range(skill.current_count):
-			total_skill_count += 1
-			deck.append(skill)
+		if skill.current_count <= 0:
+			continue
+		total_skill_count += 1
+		deck.append(skill)
 	deck.shuffle()
 	for hand_index in range(hand_size):
 		if not _draw_skill_into_hand(hand_index):
@@ -380,24 +360,24 @@ func on_next_floor_reached() -> void:
 	for skill in skills:
 		skill.on_next_floor_reached()
 	stack = []
-	current_stack_size = 0
-	current_max_stack_size = max_stack_size
+	current_uses_per_floor = 0
+	current_max_uses_per_floor = max_uses_per_floor
 	_shuffle_skills()
 
 
 func _update_stack_visuals() -> void:
 	#if not grid_entity_is_player:
 	#return
-	if current_stack_size == current_max_stack_size:
+	if current_uses_per_floor == current_max_uses_per_floor:
 		%StackSizeLabel.text = (
-			"[color=yellow]%s/%s[/color]" % [current_stack_size, current_max_stack_size]
+			"[color=yellow]%s/%s[/color]" % [current_uses_per_floor, current_max_uses_per_floor]
 		)
-	elif current_max_stack_size > max_stack_size:
+	elif current_max_uses_per_floor > max_uses_per_floor:
 		%StackSizeLabel.text = (
-			"[color=orange]%s/%s[/color]" % [current_stack_size, current_max_stack_size]
+			"[color=orange]%s/%s[/color]" % [current_uses_per_floor, current_max_uses_per_floor]
 		)
 	else:
-		%StackSizeLabel.text = "%s/%s" % [current_stack_size, current_max_stack_size]
+		%StackSizeLabel.text = "%s/%s" % [current_uses_per_floor, current_max_uses_per_floor]
 	execute_prompt.visible = false
 	if can_execute_stack():
 		execute_prompt.visible = true
@@ -426,9 +406,6 @@ func _update_hand_visuals() -> void:
 			hand_skill_icon.set_skill(null, SkillIcon.IconPositions.HAND)
 			continue
 		hand_skill_icon.set_skill(hand[skill], SkillIcon.IconPositions.HAND)
-		hand_skill_icon.set_stack_size(
-			hand[skill].stack_size, current_max_stack_size - current_stack_size
-		)
 		if not hand_skill_icon.is_connected("right_clicked", hand[skill].display_skill_info):
 			hand_skill_icon.right_clicked.connect(hand[skill].display_skill_info)
 		if not hand_skill_icon.is_connected("left_clicked", try_queueing):

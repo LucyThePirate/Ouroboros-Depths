@@ -47,7 +47,7 @@ enum SkillIDs {
 @export var count := 3
 @onready var current_count := count
 ## Whether or not using this skill should make it go away 'til the next floor
-@export var is_depletable := false
+@export var is_depletable := true
 @export var cost := 1
 @export var rarity := SkillRarities.COMMON
 ## How this skill is used.
@@ -55,7 +55,6 @@ enum SkillIDs {
 @export var automatic_mode := AutomaticMode.MANUAL
 ## (Cursor skills only) whether or not this skill requires the targeted square to be visible
 @export var cursor_requires_sight := true
-@export var stack_size := 1
 
 @export_category("AI Use Hints")
 @export var max_per_stack := 100
@@ -176,7 +175,6 @@ func display_skill_info() -> void:
 	get_tree().current_scene.add_child(new_skill_description)
 	new_skill_description.icon.texture = icon.texture
 	new_skill_description.skill_name.text = skill_name
-	new_skill_description.stack_size = stack_size
 	new_skill_description.skill_desc.text = ""
 	if is_depletable:
 		new_skill_description.skill_desc.text += "[color=YELLOW]Depletable[/color]\n"

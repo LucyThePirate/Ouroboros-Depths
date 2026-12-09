@@ -2,6 +2,7 @@
 extends GameMode
 
 @export var boulder_splash: PackedScene
+@export var stairs_down_particle_scene: PackedScene
 @export var spawn_smoke_scene: PackedScene
 @export var player_scene: PackedScene
 @export var creature_scene: Array[PackedScene]
@@ -108,6 +109,9 @@ func _ready():
 				Global.floors.set_cell(
 					stairs_down_location, stairs_down_tile[0], stairs_down_tile[1]
 				)
+				var stairs_down_particles = stairs_down_particle_scene.instantiate()
+				get_tree().current_scene.add_child(stairs_down_particles)
+				stairs_down_particles.global_position = (floors.map_to_local(stairs_down_location))
 				valid_stair_locations.erase(stairs_down_location)
 		_initialize_fog()
 		if get_tree().get_nodes_in_group("Player"):
@@ -354,7 +358,7 @@ func try_spawning_random_monster(initialize_entity := true):
 		if spawnable_ground.is_empty():
 			return
 		var grid_coordinate = spawnable_ground.pick_random()
-		if not _is_obstructed(grid_coordinate):
+		if not _is_obstructed(grid_coordinate, true):
 			var new_entity = (
 				spawn_entity(grid_coordinate, creatures_spawnable_on_this_floor.pick_random())
 				as CreatureAI

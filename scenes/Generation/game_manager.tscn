@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://d1x1rfpsybkna" path="res://scripts/Generation/cell.gd" id="1_3a4wt"]
 [ext_resource type="PackedScene" uid="uid://dm6okwh3ft3uu" path="res://scenes/effects/boulder_splash.tscn" id="2_dimvc"]
 [ext_resource type="PackedScene" uid="uid://csox3ra3bo6o4" path="res://scenes/effects/spawn_smoke_vfx.tscn" id="3_hw4ns"]
+[ext_resource type="PackedScene" uid="uid://dnbon7l7p7jj0" path="res://scenes/Generation/StairsDownParticles/stairs_down_particles.tscn" id="3_mxyv8"]
 [ext_resource type="PackedScene" uid="uid://d2wq4gejffyd" path="res://scenes/actors/player.tscn" id="4_fkop7"]
 [ext_resource type="PackedScene" uid="uid://dctxwjwjiof17" path="res://scenes/actors/lich_creature.tscn" id="5_73l8b"]
 [ext_resource type="PackedScene" uid="uid://v4jyo2omhd1l" path="res://scenes/actors/Creatures/wasp_creature.tscn" id="6_kmp3v"]
@@ -18,15 +19,15 @@
 [ext_resource type="PackedScene" uid="uid://vj5l8vjppmdv" path="res://scenes/actors/Creatures/sir_geis/sir_geis_creature.tscn" id="16_lq848"]
 [ext_resource type="PackedScene" uid="uid://b04tvmeribd1k" path="res://scenes/actors/Creatures/bogo_sort.tscn" id="17_fidet"]
 [ext_resource type="PackedScene" uid="uid://kvhp7jqu8okj" path="res://scenes/Generation/isaaclike_generation_strategy.tscn" id="17_ttnpg"]
-[ext_resource type="PackedScene" uid="uid://ciwpwsbl6hf5o" path="res://scenes/Generation/levels/mini_arena_test.tscn" id="18_73l8b"]
+[ext_resource type="PackedScene" uid="uid://ciwpwsbl6hf5o" path="res://scenes/Generation/Levels/test_levels/mini_arena_test.tscn" id="18_73l8b"]
 [ext_resource type="TileSet" uid="uid://bvxt455lja82q" path="res://resources/tile_set.tres" id="18_lwe8p"]
-[ext_resource type="PackedScene" uid="uid://1itbcrmicytv" path="res://scenes/Generation/levels/test_level_2.tscn" id="19_73l8b"]
+[ext_resource type="PackedScene" uid="uid://1itbcrmicytv" path="res://scenes/Generation/Levels/test_levels/test_level_2.tscn" id="19_73l8b"]
 [ext_resource type="Shader" uid="uid://db8c2fgebe321" path="res://textures/shaders/static.gdshader" id="19_barpb"]
 [ext_resource type="FontFile" uid="uid://lqaw1f3c4g5f" path="res://textures/fonts/Permanentmarker-Regular.ttf" id="20_7atmn"]
-[ext_resource type="PackedScene" uid="uid://p6xr56yjm3ux" path="res://scenes/Generation/levels/test_level_3_generated.tscn" id="20_kmp3v"]
-[ext_resource type="PackedScene" uid="uid://djaq0g3fgdxj" path="res://scenes/Levels/test_level.tscn" id="21_73l8b"]
+[ext_resource type="PackedScene" uid="uid://p6xr56yjm3ux" path="res://scenes/Generation/Levels/test_levels/test_level_3_generated.tscn" id="20_kmp3v"]
 [ext_resource type="Shader" uid="uid://bc4qerdqhmdqh" path="res://textures/shaders/stars.gdshader" id="21_cvrnj"]
 [ext_resource type="Texture2D" uid="uid://di4stxb6q28du" path="res://textures/testing/thisGuyPOV.png" id="22_1b3ug"]
+[ext_resource type="PackedScene" uid="uid://bd1qo0mjt5eyq" path="res://scenes/Generation/Levels/end_of_the_road_level.tscn" id="22_kmp3v"]
 [ext_resource type="Texture2D" uid="uid://btflw1das7k7h" path="res://textures/testing/zen_garden_WIP2.png" id="23_wpe0l"]
 [ext_resource type="Shader" uid="uid://daaonengjaclw" path="res://textures/shaders/blur.gdshader" id="24_8kl8d"]
 [ext_resource type="AudioStream" uid="uid://d248dhagknhoc" path="res://audio/Music/AstrMusic/WarmHouse's Computer [loop, simple].mp3" id="25_5dmsq"]
@@ -140,11 +141,12 @@ alpha_curve = SubResource("CurveTexture_cyo7g")
 y_sort_enabled = true
 script = ExtResource("1_3a4wt")
 boulder_splash = ExtResource("2_dimvc")
+stairs_down_particle_scene = ExtResource("3_mxyv8")
 spawn_smoke_scene = ExtResource("3_hw4ns")
 player_scene = ExtResource("4_fkop7")
 creature_scene = Array[PackedScene]([ExtResource("5_73l8b"), ExtResource("6_kmp3v"), ExtResource("7_mxyv8"), ExtResource("8_d2bkc"), ExtResource("9_tir5h"), ExtResource("10_brfwm"), ExtResource("11_tjpqt"), ExtResource("12_73xfa"), ExtResource("13_cpcro"), ExtResource("14_ttnpg"), ExtResource("15_d2p2i"), ExtResource("16_lq848")])
 bogosort_scene = ExtResource("17_fidet")
-levels = Array[PackedScene]([ExtResource("18_73l8b"), ExtResource("20_kmp3v"), ExtResource("19_73l8b"), ExtResource("20_kmp3v"), ExtResource("21_73l8b"), ExtResource("20_kmp3v")])
+levels = Array[PackedScene]([ExtResource("18_73l8b"), ExtResource("20_kmp3v"), ExtResource("19_73l8b"), ExtResource("20_kmp3v"), ExtResource("22_kmp3v"), ExtResource("20_kmp3v")])
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=800089894]
 position = Vector2(2992, 1528)
