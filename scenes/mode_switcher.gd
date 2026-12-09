@@ -15,7 +15,8 @@ var seed := 0
 
 
 func _ready() -> void:
-	_set_node_to_current_mode(get_child(0))
+	var child = get_child(0)
+	_set_node_to_current_mode(child)
 
 
 func change_mode(new_mode: Modes):

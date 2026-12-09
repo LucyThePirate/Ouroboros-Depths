@@ -1,4 +1,4 @@
-[gd_resource type="AtlasTexture" load_steps=2 format=3 uid="uid://djbnu6ytor4b8"]
+[gd_resource type="AtlasTexture" format=3 uid="uid://djbnu6ytor4b8"]
 
 [ext_resource type="Texture2D" uid="uid://do8mfbe1gk4yt" path="res://textures/creatures/Lich.png" id="1_huocf"]
 

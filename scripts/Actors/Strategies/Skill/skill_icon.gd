@@ -20,7 +20,7 @@ func set_skill(new_skill: SkillStrategy, new_position := IconPositions.HAND):
 	icon_position = new_position
 	if not new_skill:
 		set_icon_texture(null)
-		set_text("Reload")
+		set_text("Nothing...")
 		update_border(null)
 	else:
 		set_icon_texture(new_skill.icon.texture)

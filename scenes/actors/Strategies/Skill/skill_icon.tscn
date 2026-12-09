@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cytgj5qy6k3wm" path="res://scripts/Actors/Strategies/Skill/skill_icon.gd" id="1_876ke"]
 [ext_resource type="Texture2D" uid="uid://73gcb7ha8dq4" path="res://textures/skills/SkillBorders/SkillBorderDefault.png" id="2_4rnhm"]
 [ext_resource type="FontFile" uid="uid://lqaw1f3c4g5f" path="res://textures/fonts/Permanentmarker-Regular.ttf" id="2_876ke"]
-[ext_resource type="Texture2D" uid="uid://cha8dq4v6awur" path="res://textures/skills/ReloadSkill.png" id="2_ch6wj"]
+[ext_resource type="Texture2D" uid="uid://cknsa5tfsguso" path="res://textures/creatures/Lich/Skull.png" id="3_ch6wj"]
 
 [node name="SkillIcon" type="PanelContainer" unique_id=695944168]
 self_modulate = Color(1, 1, 1, 0)
@@ -40,7 +40,7 @@ show_behind_parent = true
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("2_ch6wj")
+texture = ExtResource("3_ch6wj")
 expand_mode = 3
 stretch_mode = 5
 
@@ -62,7 +62,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_fonts/normal_font = ExtResource("2_876ke")
 theme_override_font_sizes/normal_font_size = 26
-text = "what??"
+text = "Nothing..."
 fit_content = true
 autowrap_mode = 0
 horizontal_alignment = 1
@@ -79,7 +79,6 @@ theme_override_constants/outline_size = 6
 theme_override_fonts/normal_font = ExtResource("2_876ke")
 theme_override_font_sizes/normal_font_size = 40
 bbcode_enabled = true
-text = ":-O"
 fit_content = true
 autowrap_mode = 0
 
