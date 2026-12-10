@@ -363,6 +363,7 @@ func try_spawning_random_monster(initialize_entity := true):
 				spawn_entity(grid_coordinate, creatures_spawnable_on_this_floor.pick_random())
 				as CreatureAI
 			)
+			Global.entity_positions[grid_coordinate] = new_entity
 			current_challenge_rating += new_entity.grid_entity.challenge_rating
 			current_entity_count += 1
 			if initialize_entity:

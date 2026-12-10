@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://b57xlofytn3k" path="res://addons/ActionIcon/ActionIcon.gd" id="9_8of2w"]
 [ext_resource type="Theme" uid="uid://dsnesst3y61ol" path="res://resources/default_theme.tres" id="9_qdnrn"]
 [ext_resource type="AudioStream" uid="uid://css6o2ktbxenr" path="res://audio/SFX/Skills/Domino/DominoPlaced2.ogg" id="10_r0es2"]
+[ext_resource type="Texture2D" uid="uid://bxne41b1pm4ui" path="res://textures/ui/eye_open.png" id="11_ayrf8"]
 [ext_resource type="AudioStream" uid="uid://duwmpbw02i4u4" path="res://audio/SFX/Skills/Domino/DominoPlaced3.ogg" id="11_o3wly"]
 [ext_resource type="Texture2D" uid="uid://cknsa5tfsguso" path="res://textures/creatures/Lich/Skull.png" id="12_28yix"]
 [ext_resource type="AudioStream" uid="uid://xv37swpkyn2k" path="res://audio/SFX/Skills/Domino/DominoPlaced4.ogg" id="12_e1hdf"]
@@ -395,6 +396,84 @@ text = "??? turns 'til reload complete
 "
 fit_content = true
 autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="AutoSkills" type="HBoxContainer" parent="HandCanvasLayer/AvailableSkills" unique_id=2052191012]
+layout_mode = 0
+offset_left = 907.00006
+offset_top = 537.00006
+offset_right = 1227.0001
+offset_bottom = 637.00006
+scale = Vector2(0.7687969, 0.7687969)
+theme_override_constants/separation = 10
+
+[node name="AutoSkillMove" type="TextureRect" parent="HandCanvasLayer/AvailableSkills/AutoSkills" unique_id=1931550292]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("11_ayrf8")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="HandCanvasLayer/AvailableSkills/AutoSkills/AutoSkillMove" unique_id=87614238]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = 14.0
+offset_right = 4.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("9_qdnrn")
+text = "Boots"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="AutoSkillAttack" type="TextureRect" parent="HandCanvasLayer/AvailableSkills/AutoSkills" unique_id=1732929358]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("11_ayrf8")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="HandCanvasLayer/AvailableSkills/AutoSkills/AutoSkillAttack" unique_id=1616783671]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = 14.0
+offset_right = 4.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("9_qdnrn")
+text = "Sword"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="AutoSkillHurt" type="TextureRect" parent="HandCanvasLayer/AvailableSkills/AutoSkills" unique_id=1023455801]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("11_ayrf8")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="HandCanvasLayer/AvailableSkills/AutoSkills/AutoSkillHurt" unique_id=1898834978]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = 14.0
+offset_right = 4.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("9_qdnrn")
+text = "Armor"
 horizontal_alignment = 1
 vertical_alignment = 2
 

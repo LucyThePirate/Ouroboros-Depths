@@ -18,11 +18,13 @@ offset_bottom = 40.0
 [node name="DrillSkillStrategy" parent="." unique_id=1336427482 instance=ExtResource("2_0cuok")]
 layout_mode = 0
 count = 5
+automatic_mode = 1
 
 [node name="EarthSpikeSkillStrategy" parent="." unique_id=1348417474 instance=ExtResource("3_xxlh1")]
 layout_mode = 0
 scale = Vector2(1, 1)
 count = 5
+automatic_mode = 3
 
 [node name="JudoThrowSkillStrategy" parent="." unique_id=347600095 instance=ExtResource("5_ue1ts")]
 layout_mode = 0
@@ -31,24 +33,21 @@ layout_mode = 0
 layout_mode = 0
 offset_left = 0.0
 offset_right = 144.0
-
-[node name="DashSkillStrategy2" parent="." unique_id=1035145096 instance=ExtResource("6_j6hsg")]
-layout_mode = 0
-offset_left = 0.0
-offset_right = 144.0
+automatic_mode = 1
 
 [node name="WarpSkillStrategy" parent="." unique_id=982565225 instance=ExtResource("6_ue1ts")]
 layout_mode = 0
 
 [node name="DisguiseSkillStrategy" parent="." unique_id=1163924449 instance=ExtResource("7_j6hsg")]
 layout_mode = 0
+automatic_mode = 2
 
 [node name="ImpaleSkillStrategy" parent="." unique_id=2066077525 instance=ExtResource("7_oas7w")]
 layout_mode = 0
-automatic_mode = 3
 
 [node name="StompSkillStrategy" parent="." unique_id=1440495377 instance=ExtResource("8_oas7w")]
 layout_mode = 0
 offset_left = 0.0
 offset_right = 144.0
 scale = Vector2(1, 1)
+automatic_mode = 1

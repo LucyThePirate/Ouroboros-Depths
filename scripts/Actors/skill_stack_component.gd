@@ -46,6 +46,9 @@ var skill_bag_list = %HandCanvasLayer/SkillBagList/Control/VBoxContainer/ScrollC
 var execute_prompt = %HandCanvasLayer/AvailableSkills/MarginContainer/CenterContainer/ExecutePrompt
 var stack_icons = []
 var skills = []
+var auto_skill_move: SkillStrategy
+var auto_skill_attack: SkillStrategy
+var auto_skill_hurt: SkillStrategy
 var total_skill_count := 0
 var stack = []
 var current_uses_per_floor := 0
@@ -131,22 +134,38 @@ func queue_skill(skill_number) -> bool:
 		_update_cooldown_visuals()
 		if $Stack:
 			$Stack.show()
-		#print(name, " queued skill: ", skills[skill_number].name)
-		if not hand[skill_number]:
+		var new_skill = hand[skill_number]
+		if not new_skill:
 			return false
-		stack.append(hand[skill_number])
-
-		hand[skill_number].on_skill_queued()
+		match new_skill.automatic_mode:
+			SkillStrategy.AutomaticMode.MANUAL:
+				stack.append(new_skill)
+			SkillStrategy.AutomaticMode.AUTO_MOVE:
+				auto_skill_move = new_skill
+				if grid_entity.walked.is_connected(use_skill):
+					grid_entity.walked.disconnect(use_skill)
+				grid_entity.walked.connect(use_skill.bind(auto_skill_move))
+				new_skill.current_count = 0
+			SkillStrategy.AutomaticMode.AUTO_ATTACK:
+				auto_skill_attack = new_skill
+				if grid_entity.manually_hit_entity.is_connected(use_skill):
+					grid_entity.manually_hit_entity.disconnect(use_skill)
+				grid_entity.manually_hit_entity.connect(use_skill.bind(auto_skill_attack))
+				new_skill.current_count = 0
+			SkillStrategy.AutomaticMode.AUTO_HURT:
+				auto_skill_hurt = new_skill
+				if grid_entity.hurt.is_connected(use_skill_on_hurt):
+					grid_entity.hurt.disconnect(use_skill_on_hurt)
+				grid_entity.hurt.connect(use_skill_on_hurt.bind(auto_skill_hurt))
+				new_skill.current_count = 0
+		new_skill.on_skill_queued()
 		_update_stack_visuals()
-		if is_full():
-			stack_full.emit()
-		if hand[skill_number].current_count <= 0:
-			hand[skill_number] = null
+		if new_skill.current_count <= 0:
+			new_skill = null
 			if not deck.is_empty():
 				_draw_skill_into_hand(skill_number)
 		_update_hand_visuals()
-		#if hand.all(func(skill): return skill == null):  # Automatically reload when out of skills
-		#reload_deck()
+
 		return true
 	else:
 		if is_full():
@@ -271,8 +290,14 @@ func remove_skill(new_skill: SkillStrategy) -> bool:
 		return false
 
 
-func use_skill(_direction: Vector2i, skill: SkillStrategy):
+func use_skill(direction: Vector2i, skill: SkillStrategy):
+	skill.set_direction(direction)
 	skill.use_skill(grid_entity)
+
+
+func use_skill_on_hurt(attacker: GridEntity, _damage_amount, skill: SkillStrategy):
+	var direction = grid_entity.grid_coords - attacker.grid_coords
+	use_skill(direction, skill)
 
 
 func find_skill_by_ID(skill_ID := SkillStrategy.SkillIDs.NONE, group = skills) -> SkillStrategy:
@@ -345,13 +370,10 @@ func _draw_skill_into_hand(hand_index: int) -> bool:
 		return false
 	else:
 		var new_skill = deck.pop_front() as SkillStrategy
-		match new_skill.automatic_mode:
-			SkillStrategy.AutomaticMode.AUTO_MOVE:
-				grid_entity.walked.connect(use_skill.bind(new_skill))
 		hand[hand_index] = new_skill
-		if not hand[hand_index].is_connected("gained_status", _on_gained_status):
-			hand[hand_index].connect("gained_status", _on_gained_status)
-		hand[hand_index].on_skill_drawn(grid_entity)
+		if not new_skill.is_connected("gained_status", _on_gained_status):
+			new_skill.connect("gained_status", _on_gained_status)
+		new_skill.on_skill_drawn(grid_entity)
 		total_skill_count -= 1
 		return true
 
@@ -362,6 +384,15 @@ func on_next_floor_reached() -> void:
 	stack = []
 	current_uses_per_floor = 0
 	current_max_uses_per_floor = max_uses_per_floor
+	auto_skill_move = null
+	auto_skill_attack = null
+	auto_skill_hurt = null
+	if grid_entity.walked.is_connected(use_skill):
+		grid_entity.walked.disconnect(use_skill)
+	if grid_entity.manually_hit_entity.is_connected(use_skill):
+		grid_entity.manually_hit_entity.disconnect(use_skill)
+	if grid_entity.hurt.is_connected(use_skill_on_hurt):
+		grid_entity.hurt.disconnect(use_skill_on_hurt)
 	_shuffle_skills()
 
 
@@ -414,6 +445,18 @@ func _update_hand_visuals() -> void:
 		%NextSkillPreview.texture = null_skill_texture
 	else:
 		%NextSkillPreview.texture = deck.front().icon.texture
+	if auto_skill_attack:
+		%AutoSkillAttack.texture = auto_skill_attack.icon.texture
+	else:
+		%AutoSkillAttack.texture = null_skill_texture
+	if auto_skill_move:
+		%AutoSkillMove.texture = auto_skill_move.icon.texture
+	else:
+		%AutoSkillMove.texture = null_skill_texture
+	if auto_skill_hurt:
+		%AutoSkillHurt.texture = auto_skill_hurt.icon.texture
+	else:
+		%AutoSkillHurt.texture = null_skill_texture
 
 
 func try_queueing(skill_number):

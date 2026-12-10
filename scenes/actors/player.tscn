@@ -478,6 +478,7 @@ vertical_alignment = 1
 
 [node name="AdrenalineHolder" type="Control" parent="UI" unique_id=1662203060]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(151.185, 0)
 layout_mode = 3
 anchors_preset = 0

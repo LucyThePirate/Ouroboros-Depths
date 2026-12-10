@@ -96,7 +96,6 @@ func _on_main_menu_button_pressed() -> void:
 	$CanvasLayer/Options.hide()
 	$CanvasLayer/MainMenuButton.hide()
 	$CanvasLayer/NewRun.hide()
-	$CanvasLayer/Credits.hide()
 	$CanvasLayer/Disclaimer.show()
 
 
@@ -162,7 +161,13 @@ func _on_start_run_pressed() -> void:
 		Global.config.set_value("Gameplay", "SelectedDeck", deck_select.current_tab)
 	Global.config.save(Global.options_file)
 	Global.set_seed(%SeedLineEdit.text)
-	requested_mode_switch.emit(ModeSwitcher.Modes.GAME)
+	match dungeon_select.current_tab:
+		0:
+			requested_mode_switch.emit(ModeSwitcher.Modes.GAME)
+		1:
+			requested_mode_switch.emit(ModeSwitcher.Modes.CREDITS)
+		_:
+			requested_mode_switch.emit(ModeSwitcher.Modes.GAME)
 
 
 func _on_turn_based_options_item_selected(index: int) -> void:

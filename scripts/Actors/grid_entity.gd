@@ -4,6 +4,7 @@ class_name GridEntity
 
 signal grid_entity_initialized
 signal walked(direction: Vector2i)
+signal manually_hit_entity(direction: Vector2i)
 signal moved(old_coord: Vector2i, new_coord: Vector2i)
 signal opened_door(cell_coord)
 signal pushed_object(object_coord, direction)
@@ -101,7 +102,12 @@ func get_skills() -> Array[Node]:
 	return Debug.find_children_in_group(self, "Skill", true)
 
 
-func move(direction: Vector2i, safe_walk_entities := false, safe_walk_pits := false) -> bool:
+func move(
+	direction: Vector2i,
+	safe_walk_entities := false,
+	safe_walk_pits := false,
+	manually_walked := false
+) -> bool:
 	if not initialized or state == States.DEAD or immovable:
 		return false
 
@@ -122,6 +128,8 @@ func move(direction: Vector2i, safe_walk_entities := false, safe_walk_pits := fa
 			return true
 		if not safe_walk_entities:
 			hit(other_entity)
+			if manually_walked:
+				manually_hit_entity.emit(direction)
 			performed_action.emit()
 			return false
 		else:  # safe walk on and we don't want to bump into this entity
@@ -305,6 +313,7 @@ func try_attacking(entity):
 func hit(entity, damage := 1, allow_friendly_fire := false):
 	if entity and entity.has_method("_on_hit") and (allow_friendly_fire or entity.team != team):
 		slapped.emit(entity)
+
 		damage = status_component.modify_outgoing_damage(damage)
 		entity._on_hit(self, damage)
 

@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bvev4na5luxk7" path="res://textures/keyboard-mouse-controls.png" id="2_q0uo6"]
 [ext_resource type="Theme" uid="uid://dsnesst3y61ol" path="res://resources/default_theme.tres" id="3_hcg1l"]
 [ext_resource type="PackedScene" uid="uid://cp6erui8kemoj" path="res://scenes/actors/Creatures/rat/rat_creature.tscn" id="4_eenxc"]
+[ext_resource type="PackedScene" uid="uid://dnbon7l7p7jj0" path="res://scenes/Generation/StairsDownParticles/stairs_down_particles.tscn" id="5_6o4vo"]
 
 [node name="BriefTutorialLevel" unique_id=1347246317 instance=ExtResource("1_b4alt")]
 continually_spawn_creatures = false
@@ -41,3 +42,6 @@ position = Vector2(650, 650)
 
 [node name="RatCreature2" parent="." index="9" unique_id=647715175 instance=ExtResource("4_eenxc")]
 position = Vector2(750, 550)
+
+[node name="StairsDownParticles" parent="." index="10" unique_id=549546267 instance=ExtResource("5_6o4vo")]
+position = Vector2(950, 859)

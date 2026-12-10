@@ -1,7 +1,6 @@
 [gd_scene format=4 uid="uid://dnf6sqy5t3iq"]
 
 [ext_resource type="Script" uid="uid://d1x1rfpsybkna" path="res://scripts/Generation/cell.gd" id="1_3a4wt"]
-[ext_resource type="Script" uid="uid://cwdjt3fqc7sva" path="res://scenes/mode_switcher.gd" id="1_l6b7i"]
 [ext_resource type="PackedScene" uid="uid://dm6okwh3ft3uu" path="res://scenes/effects/boulder_splash.tscn" id="2_dimvc"]
 [ext_resource type="PackedScene" uid="uid://csox3ra3bo6o4" path="res://scenes/effects/spawn_smoke_vfx.tscn" id="3_hw4ns"]
 [ext_resource type="PackedScene" uid="uid://dnbon7l7p7jj0" path="res://scenes/Generation/StairsDownParticles/stairs_down_particles.tscn" id="3_mxyv8"]
@@ -19,7 +18,6 @@
 [ext_resource type="PackedScene" uid="uid://0hj12q8mhwp3" path="res://scenes/actors/Creatures/rat/delete_rat_creature.tscn" id="15_d2p2i"]
 [ext_resource type="PackedScene" uid="uid://vj5l8vjppmdv" path="res://scenes/actors/Creatures/sir_geis/sir_geis_creature.tscn" id="16_lq848"]
 [ext_resource type="PackedScene" uid="uid://b04tvmeribd1k" path="res://scenes/actors/Creatures/bogo_sort.tscn" id="17_fidet"]
-[ext_resource type="PackedScene" uid="uid://kvhp7jqu8okj" path="res://scenes/Generation/isaaclike_generation_strategy.tscn" id="17_ttnpg"]
 [ext_resource type="PackedScene" uid="uid://ciwpwsbl6hf5o" path="res://scenes/Generation/Levels/test_levels/mini_arena_test.tscn" id="18_73l8b"]
 [ext_resource type="TileSet" uid="uid://bvxt455lja82q" path="res://resources/tile_set.tres" id="18_lwe8p"]
 [ext_resource type="PackedScene" uid="uid://1itbcrmicytv" path="res://scenes/Generation/Levels/test_levels/test_level_2.tscn" id="19_73l8b"]
@@ -495,9 +493,6 @@ playback_type = 1
 process_callback = 0
 wait_time = 100.0
 one_shot = true
-
-[node name="IsaaclikeGenerationStrategy" parent="." unique_id=678348038 instance=ExtResource("17_ttnpg")]
-script = ExtResource("1_l6b7i")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1803114641]
 z_index = -1
