@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://b04tvmeribd1k" path="res://scenes/actors/Creatures/bogo_sort.tscn" id="17_fidet"]
 [ext_resource type="PackedScene" uid="uid://ciwpwsbl6hf5o" path="res://scenes/Generation/Levels/test_levels/mini_arena_test.tscn" id="18_73l8b"]
 [ext_resource type="TileSet" uid="uid://bvxt455lja82q" path="res://resources/tile_set.tres" id="18_lwe8p"]
+[ext_resource type="PackedScene" uid="uid://ciyn4wqn36ytl" path="res://scenes/actors/Creatures/swarmer/swarmer_creature.tscn" id="18_mxyv8"]
 [ext_resource type="PackedScene" uid="uid://1itbcrmicytv" path="res://scenes/Generation/Levels/test_levels/test_level_2.tscn" id="19_73l8b"]
 [ext_resource type="Shader" uid="uid://db8c2fgebe321" path="res://textures/shaders/static.gdshader" id="19_barpb"]
 [ext_resource type="PackedScene" uid="uid://b0gbqhyif0brk" path="res://scenes/Generation/Levels/brief_tutorial_level.tscn" id="19_d2bkc"]
@@ -144,7 +145,7 @@ boulder_splash = ExtResource("2_dimvc")
 stairs_down_particle_scene = ExtResource("3_mxyv8")
 spawn_smoke_scene = ExtResource("3_hw4ns")
 player_scene = ExtResource("4_fkop7")
-creature_scene = Array[PackedScene]([ExtResource("5_73l8b"), ExtResource("6_kmp3v"), ExtResource("7_mxyv8"), ExtResource("8_d2bkc"), ExtResource("9_tir5h"), ExtResource("10_brfwm"), ExtResource("11_tjpqt"), ExtResource("12_73xfa"), ExtResource("13_cpcro"), ExtResource("14_ttnpg"), ExtResource("15_d2p2i"), ExtResource("16_lq848")])
+creature_scene = Array[PackedScene]([ExtResource("5_73l8b"), ExtResource("6_kmp3v"), ExtResource("7_mxyv8"), ExtResource("8_d2bkc"), ExtResource("9_tir5h"), ExtResource("10_brfwm"), ExtResource("11_tjpqt"), ExtResource("12_73xfa"), ExtResource("13_cpcro"), ExtResource("14_ttnpg"), ExtResource("15_d2p2i"), ExtResource("16_lq848"), ExtResource("18_mxyv8")])
 bogosort_scene = ExtResource("17_fidet")
 levels = Array[PackedScene]([ExtResource("19_d2bkc"), ExtResource("20_kmp3v"), ExtResource("18_73l8b"), ExtResource("20_kmp3v"), ExtResource("19_73l8b"), ExtResource("20_kmp3v"), ExtResource("22_kmp3v"), ExtResource("20_kmp3v")])
 

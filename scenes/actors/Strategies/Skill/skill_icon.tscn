@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://73gcb7ha8dq4" path="res://textures/skills/SkillBorders/SkillBorderDefault.png" id="2_4rnhm"]
 [ext_resource type="FontFile" uid="uid://lqaw1f3c4g5f" path="res://textures/fonts/Permanentmarker-Regular.ttf" id="2_876ke"]
 [ext_resource type="Texture2D" uid="uid://cknsa5tfsguso" path="res://textures/creatures/Lich/Skull.png" id="3_ch6wj"]
+[ext_resource type="Texture2D" uid="uid://bqtuol0db5v6p" path="res://textures/ui/mini_sword.png" id="5_4rnhm"]
 
 [node name="SkillIcon" type="PanelContainer" unique_id=695944168]
 self_modulate = Color(1, 1, 1, 0)
@@ -62,7 +63,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_fonts/normal_font = ExtResource("2_876ke")
 theme_override_font_sizes/normal_font_size = 26
-text = "Nothing..."
+text = "null"
 fit_content = true
 autowrap_mode = 0
 horizontal_alignment = 1
@@ -81,6 +82,23 @@ theme_override_font_sizes/normal_font_size = 40
 bbcode_enabled = true
 fit_content = true
 autowrap_mode = 0
+
+[node name="AutoIcon" type="TextureRect" parent="BorderTexture" unique_id=1884324058]
+unique_name_in_owner = true
+show_behind_parent = true
+z_index = 1
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -100.0
+offset_bottom = 100.0
+grow_horizontal = 0
+mouse_filter = 2
+texture = ExtResource("5_4rnhm")
+expand_mode = 3
+stretch_mode = 5
 
 [node name="Button" type="Button" parent="." unique_id=1536083257]
 self_modulate = Color(1, 1, 1, 0)

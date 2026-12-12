@@ -14,11 +14,13 @@
 [ext_resource type="Script" uid="uid://b57xlofytn3k" path="res://addons/ActionIcon/ActionIcon.gd" id="9_8of2w"]
 [ext_resource type="Theme" uid="uid://dsnesst3y61ol" path="res://resources/default_theme.tres" id="9_qdnrn"]
 [ext_resource type="AudioStream" uid="uid://css6o2ktbxenr" path="res://audio/SFX/Skills/Domino/DominoPlaced2.ogg" id="10_r0es2"]
-[ext_resource type="Texture2D" uid="uid://bxne41b1pm4ui" path="res://textures/ui/eye_open.png" id="11_ayrf8"]
+[ext_resource type="Texture2D" uid="uid://c3a7a1aohdmuv" path="res://textures/ui/boots_icon.png" id="11_57c4j"]
 [ext_resource type="AudioStream" uid="uid://duwmpbw02i4u4" path="res://audio/SFX/Skills/Domino/DominoPlaced3.ogg" id="11_o3wly"]
 [ext_resource type="Texture2D" uid="uid://cknsa5tfsguso" path="res://textures/creatures/Lich/Skull.png" id="12_28yix"]
 [ext_resource type="AudioStream" uid="uid://xv37swpkyn2k" path="res://audio/SFX/Skills/Domino/DominoPlaced4.ogg" id="12_e1hdf"]
+[ext_resource type="Texture2D" uid="uid://crrkmm8anlh1p" path="res://textures/ui/armor_icon.png" id="12_m4f3e"]
 [ext_resource type="AudioStream" uid="uid://cwef1r4cd4cm5" path="res://audio/Music/AstrMusic/unsure_discovery[mysterious, synth].mp3" id="13_t5vuw"]
+[ext_resource type="Texture2D" uid="uid://bvduxxa81xrbc" path="res://textures/ui/sword_icon.png" id="13_tyi8q"]
 [ext_resource type="AudioStream" uid="uid://sso4h4r4ori1" path="res://audio/SFX/Skills/Domino/DominoPlaced5.ogg" id="13_wnbre"]
 [ext_resource type="AudioStream" uid="uid://bpnqf24heswk4" path="res://audio/Music/AstrMusic/toffeepot[loop, whymsisterious, simple].mp3" id="15_pw4qd"]
 [ext_resource type="AudioStream" uid="uid://ckq4r2tuhp7cf" path="res://audio/Music/AstrMusic/cheepchomp[puzzle,loop,temple-y].mp3" id="16_57c4j"]
@@ -412,7 +414,7 @@ theme_override_constants/separation = 10
 unique_name_in_owner = true
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
-texture = ExtResource("11_ayrf8")
+texture = ExtResource("11_57c4j")
 expand_mode = 1
 
 [node name="Label" type="Label" parent="HandCanvasLayer/AvailableSkills/AutoSkills/AutoSkillMove" unique_id=87614238]
@@ -431,34 +433,11 @@ text = "Boots"
 horizontal_alignment = 1
 vertical_alignment = 2
 
-[node name="AutoSkillAttack" type="TextureRect" parent="HandCanvasLayer/AvailableSkills/AutoSkills" unique_id=1732929358]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(100, 100)
-layout_mode = 2
-texture = ExtResource("11_ayrf8")
-expand_mode = 1
-
-[node name="Label" type="Label" parent="HandCanvasLayer/AvailableSkills/AutoSkills/AutoSkillAttack" unique_id=1616783671]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -4.0
-offset_top = 14.0
-offset_right = 4.0
-offset_bottom = 14.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("9_qdnrn")
-text = "Sword"
-horizontal_alignment = 1
-vertical_alignment = 2
-
 [node name="AutoSkillHurt" type="TextureRect" parent="HandCanvasLayer/AvailableSkills/AutoSkills" unique_id=1023455801]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
-texture = ExtResource("11_ayrf8")
+texture = ExtResource("12_m4f3e")
 expand_mode = 1
 
 [node name="Label" type="Label" parent="HandCanvasLayer/AvailableSkills/AutoSkills/AutoSkillHurt" unique_id=1898834978]
@@ -474,6 +453,29 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("9_qdnrn")
 text = "Armor"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="AutoSkillAttack" type="TextureRect" parent="HandCanvasLayer/AvailableSkills/AutoSkills" unique_id=1732929358]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("13_tyi8q")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="HandCanvasLayer/AvailableSkills/AutoSkills/AutoSkillAttack" unique_id=1616783671]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = 14.0
+offset_right = 4.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("9_qdnrn")
+text = "Sword"
 horizontal_alignment = 1
 vertical_alignment = 2
 

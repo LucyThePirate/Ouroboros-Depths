@@ -489,6 +489,7 @@ offset_bottom = 619.0
 size_flags_horizontal = 8
 
 [node name="ActionIcon" type="TextureRect" parent="UI/AdrenalineHolder" unique_id=1203971861]
+visible = false
 layout_mode = 0
 offset_left = -236.31506
 offset_top = -59.00003
@@ -501,6 +502,7 @@ metadata/_custom_type_script = "uid://b57xlofytn3k"
 
 [node name="ExecuteText" type="RichTextLabel" parent="UI/AdrenalineHolder" unique_id=1653381768]
 unique_name_in_owner = true
+visible = false
 layout_mode = 0
 offset_left = -244.31499
 offset_top = -42.0
@@ -520,6 +522,7 @@ horizontal_alignment = 1
 vertical_alignment = 2
 
 [node name="ExecuteButton" type="Button" parent="UI/AdrenalineHolder" unique_id=628556641]
+visible = false
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15
@@ -535,6 +538,7 @@ mouse_default_cursor_shape = 2
 
 [node name="ChipsHolder" type="HBoxContainer" parent="UI/AdrenalineHolder" unique_id=1523454826]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0

@@ -46,7 +46,7 @@ env_release = -0.365
 mouse_filter = 0
 count = 2
 
-[node name="HealthComponent" parent="GridEntity/UI" parent_id_path=PackedInt32Array(1561726841, 1710592687) index="0" unique_id=1357245310]
+[node name="HealthComponent" parent="GridEntity/UI" parent_id_path=PackedInt32Array(1561726841, 306220155) index="0" unique_id=1357245310]
 max_health = 5
 
 [node name="Shield" parent="GridEntity/UI/StatusManagerComponent" parent_id_path=PackedInt32Array(1561726841, 963295090) index="1" unique_id=1977673439 instance=ExtResource("4_pp5e1")]

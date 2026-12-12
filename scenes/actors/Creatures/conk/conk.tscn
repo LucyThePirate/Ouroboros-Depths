@@ -17,9 +17,13 @@ challenge_rating = 2.0
 
 [node name="EarthSpikeSkillStrategy" parent="GridEntity/SkillStackComponent" parent_id_path=PackedInt32Array(1162874930, 1500394995) index="9" unique_id=271779967 instance=ExtResource("2_eu1md")]
 
-[node name="DrillSkillStrategy" parent="GridEntity/SkillStackComponent" parent_id_path=PackedInt32Array(1162874930, 1500394995) index="10" unique_id=1715827073 instance=ExtResource("3_dstu7")]
+[node name="EarthSpikeSkillStrategy2" parent="GridEntity/SkillStackComponent" parent_id_path=PackedInt32Array(1162874930, 1500394995) index="10" unique_id=1348417474 instance=ExtResource("2_eu1md")]
+automatic_mode = 3
+when_to_use_skill = 0
 
-[node name="HealthComponent" parent="GridEntity/UI" parent_id_path=PackedInt32Array(1162874930, 1710592687) index="0" unique_id=1357245310]
+[node name="DrillSkillStrategy" parent="GridEntity/SkillStackComponent" parent_id_path=PackedInt32Array(1162874930, 1500394995) index="11" unique_id=1715827073 instance=ExtResource("3_dstu7")]
+
+[node name="HealthComponent" parent="GridEntity/UI" parent_id_path=PackedInt32Array(1162874930, 306220155) index="0" unique_id=1357245310]
 max_health = 6
 
 [node name="Sprite2D" type="Sprite2D" parent="." index="6" unique_id=206483486]

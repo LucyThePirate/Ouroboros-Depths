@@ -11,6 +11,7 @@ script = ExtResource("1_sn4vy")
 star_VFX = ExtResource("2_e3lg0")
 note_VFX = ExtResource("4_iv8dg")
 skill_ID = 7
+count = 9
 skill_type = 1
 usable_on_walls = true
 skill_name = "Dark Star"

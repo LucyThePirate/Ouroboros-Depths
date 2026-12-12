@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://ctkwqyswv5h7b" path="res://scenes/actors/Creatures/swarmer/swarmer_visual.tscn" id="2_1qnt3"]
 [ext_resource type="PackedScene" uid="uid://cvwrdhp53rb8x" path="res://scenes/actors/Strategies/Skill/chomp/chomp_skill.tscn" id="2_7vwjq"]
 [ext_resource type="PackedScene" uid="uid://dfl6bhoygpayr" path="res://scenes/actors/Strategies/Skill/divide_n_conquer/divide_n_conquer_skill_strategy.tscn" id="3_7vwjq"]
+[ext_resource type="PackedScene" uid="uid://cnrxjlwuvjt6l" path="res://scenes/actors/Strategies/Skill/fortune_cookie_skill_strategy.tscn" id="5_1qnt3"]
 
 [node name="SwarmerCreature" unique_id=707297936 node_paths=PackedStringArray("visual") instance=ExtResource("1_ahopi")]
 visual = NodePath("SwarmerVisual")
@@ -21,10 +22,14 @@ It is no small mercy that you only have to deal with one, it would be a nightmar
 soul_count = 4
 
 [node name="ChompSkill" parent="GridEntity/SkillStackComponent" parent_id_path=PackedInt32Array(1162874930, 1500394995) index="10" unique_id=1163924449 instance=ExtResource("2_7vwjq")]
+count = 9
 
 [node name="DivideNConquerSkillStrategy" parent="GridEntity/SkillStackComponent" parent_id_path=PackedInt32Array(1162874930, 1500394995) index="11" unique_id=1705753146 instance=ExtResource("3_7vwjq")]
+automatic_mode = 2
 
-[node name="HealthComponent" parent="GridEntity/UI" parent_id_path=PackedInt32Array(1162874930, 1710592687) index="0" unique_id=1357245310]
+[node name="FortuneCookieSkillStrategy" parent="GridEntity/SkillStackComponent" parent_id_path=PackedInt32Array(1162874930, 1500394995) index="13" unique_id=820831667 instance=ExtResource("5_1qnt3")]
+
+[node name="HealthComponent" parent="GridEntity/UI" parent_id_path=PackedInt32Array(1162874930, 306220155) index="0" unique_id=1357245310]
 max_health = 15
 
 [editable path="GridEntity"]

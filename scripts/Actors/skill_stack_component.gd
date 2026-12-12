@@ -33,6 +33,9 @@ var shuffle_turns := 0
 @export var null_skill_texture := Texture2D
 @export var reload_status: PackedScene
 @onready var skill_icon_scene := preload("uid://c1t1yix0mdkeh")
+var auto_boots_texture = preload("uid://c3a7a1aohdmuv")  # boots_icon.png
+var auto_armor_texture = preload("uid://crrkmm8anlh1p")  # armor_icon.png
+var auto_sword_texture = preload("uid://bvduxxa81xrbc")  # sword_icon.png
 @export var text_scene: PackedScene
 @onready var current_error_text
 
@@ -64,6 +67,7 @@ var turn_component: TurnComponent
 var grid_entity_is_player := false
 
 var moved_by_skill := false
+var used_auto_skill_this_turn := false
 
 
 func _ready() -> void:
@@ -118,6 +122,8 @@ func can_queue_skill(skill_number) -> bool:
 	if hand.is_empty() or not hand[skill_number]:
 		reload_deck()
 		return false
+	if hand[skill_number].current_count <= 0:
+		return false
 	if allow_skill_cramming:
 		if not is_full():
 			return true
@@ -146,18 +152,21 @@ func queue_skill(skill_number) -> bool:
 					grid_entity.walked.disconnect(use_skill)
 				grid_entity.walked.connect(use_skill.bind(auto_skill_move))
 				new_skill.current_count = 0
+				emptied_stack.emit()
 			SkillStrategy.AutomaticMode.AUTO_ATTACK:
 				auto_skill_attack = new_skill
 				if grid_entity.manually_hit_entity.is_connected(use_skill):
 					grid_entity.manually_hit_entity.disconnect(use_skill)
 				grid_entity.manually_hit_entity.connect(use_skill.bind(auto_skill_attack))
 				new_skill.current_count = 0
+				emptied_stack.emit()
 			SkillStrategy.AutomaticMode.AUTO_HURT:
 				auto_skill_hurt = new_skill
 				if grid_entity.hurt.is_connected(use_skill_on_hurt):
 					grid_entity.hurt.disconnect(use_skill_on_hurt)
 				grid_entity.hurt.connect(use_skill_on_hurt.bind(auto_skill_hurt))
 				new_skill.current_count = 0
+				emptied_stack.emit()
 		new_skill.on_skill_queued()
 		_update_stack_visuals()
 		if new_skill.current_count <= 0:
@@ -291,12 +300,15 @@ func remove_skill(new_skill: SkillStrategy) -> bool:
 
 
 func use_skill(direction: Vector2i, skill: SkillStrategy):
+	if used_auto_skill_this_turn:
+		return
+	used_auto_skill_this_turn = true
 	skill.set_direction(direction)
 	skill.use_skill(grid_entity)
 
 
 func use_skill_on_hurt(attacker: GridEntity, _damage_amount, skill: SkillStrategy):
-	var direction = grid_entity.grid_coords - attacker.grid_coords
+	var direction = attacker.grid_coords - grid_entity.grid_coords
 	use_skill(direction, skill)
 
 
@@ -433,7 +445,7 @@ func _update_hand_visuals() -> void:
 	skill_bag.text = "x%s" % total_skill_count
 	for skill in range(hand_size):
 		var hand_skill_icon = %HandIconHolder.get_child(skill) as SkillIcon
-		if hand.size() <= skill or not hand[skill]:
+		if hand.size() <= skill or not hand[skill] or hand[skill].current_count <= 0:
 			hand_skill_icon.set_skill(null, SkillIcon.IconPositions.HAND)
 			continue
 		hand_skill_icon.set_skill(hand[skill], SkillIcon.IconPositions.HAND)
@@ -448,15 +460,15 @@ func _update_hand_visuals() -> void:
 	if auto_skill_attack:
 		%AutoSkillAttack.texture = auto_skill_attack.icon.texture
 	else:
-		%AutoSkillAttack.texture = null_skill_texture
+		%AutoSkillAttack.texture = auto_sword_texture
 	if auto_skill_move:
 		%AutoSkillMove.texture = auto_skill_move.icon.texture
 	else:
-		%AutoSkillMove.texture = null_skill_texture
+		%AutoSkillMove.texture = auto_boots_texture
 	if auto_skill_hurt:
 		%AutoSkillHurt.texture = auto_skill_hurt.icon.texture
 	else:
-		%AutoSkillHurt.texture = null_skill_texture
+		%AutoSkillHurt.texture = auto_armor_texture
 
 
 func try_queueing(skill_number):
@@ -480,6 +492,7 @@ func _update_turn_cooldown():
 	_update_cooldown_visuals()
 	_update_stack_visuals()
 	_update_hand_visuals()
+	used_auto_skill_this_turn = false
 
 
 func _update_cooldown_visuals():

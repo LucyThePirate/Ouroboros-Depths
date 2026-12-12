@@ -36,7 +36,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_lxdx8")
 }],
-"loop": true,
+"loop": 1,
 "name": &"Chipped",
 "speed": 5.0
 }, {
@@ -44,7 +44,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_7fgnd")
 }],
-"loop": true,
+"loop": 1,
 "name": &"bloody",
 "speed": 5.0
 }, {
@@ -52,7 +52,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4nbsr")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }]
@@ -337,7 +337,7 @@ _data = {
 script = ExtResource("2_p3agd")
 skill_ID = 19
 rarity = 2
-stack_size = 2
+skill_type = 1
 usable_on_walls = true
 skill_name = "Chomp"
 skill_desc = "You visciously rend your foe with your teeth. Most of the time, you are a civilized creature. Right now? You are in tune with the ancient reptilian part of your brain.
@@ -349,20 +349,20 @@ Though your canines can tear apart flesh with ease, caution is advised with toug
 [node name="Icon" parent="." index="0" unique_id=2096319184]
 texture = ExtResource("2_8x4y4")
 
-[node name="HissSFX" type="AudioStreamPlayer2D" parent="." index="4" unique_id=487720234]
+[node name="HissSFX" type="AudioStreamPlayer2D" parent="." index="2" unique_id=487720234]
 unique_name_in_owner = true
 stream = SubResource("AudioStreamRandomizer_j3ten")
 volume_db = 2.261
 pitch_scale = 1.09
 bus = &"SFX"
 
-[node name="ChompSFX" type="AudioStreamPlayer2D" parent="." index="5" unique_id=250234457]
+[node name="ChompSFX" type="AudioStreamPlayer2D" parent="." index="3" unique_id=250234457]
 unique_name_in_owner = true
 volume_db = 5.275
 pitch_scale = 1.09
 bus = &"SFX"
 
-[node name="ChompVFX" type="Node2D" parent="." index="6" unique_id=1588373383]
+[node name="ChompVFX" type="Node2D" parent="." index="4" unique_id=1588373383]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0)
 top_level = true
@@ -375,6 +375,6 @@ sprite_frames = SubResource("SpriteFrames_br3l0")
 animation = &"Chipped"
 autoplay = "default"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="7" unique_id=114306627]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="5" unique_id=114306627]
 unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_5x5t8")

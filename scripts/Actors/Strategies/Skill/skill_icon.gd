@@ -12,6 +12,10 @@ signal right_clicked
 @export var border_cursor_texture = preload("uid://bxkca84uofc70")
 @export var border_directional_texture = preload("uid://kbypq2vn6bka")
 
+var sword_icon = preload("uid://bqtuol0db5v6p")  # mini_sword.png
+var shield_icon = preload("uid://dp42c3j6fba04")  # mini_shield.png
+var boots_icon = preload("uid://du46fy0fwtivk")  # mini_boots.png
+
 enum IconPositions { HAND, BAG, STACK, METAMORPHOSIS }
 var icon_position := IconPositions.HAND
 
@@ -64,6 +68,18 @@ func update_border(skill: SkillStrategy):
 			%BorderTexture.self_modulate = Color.PURPLE
 		SkillStrategy.SkillRarities.RAINBOW:
 			%BorderTexture.self_modulate = Color.YELLOW
+	match skill.automatic_mode:
+		SkillStrategy.AutomaticMode.MANUAL:
+			%AutoIcon.hide()
+		SkillStrategy.AutomaticMode.AUTO_MOVE:
+			%AutoIcon.show()
+			%AutoIcon.texture = boots_icon
+		SkillStrategy.AutomaticMode.AUTO_HURT:
+			%AutoIcon.show()
+			%AutoIcon.texture = shield_icon
+		SkillStrategy.AutomaticMode.AUTO_ATTACK:
+			%AutoIcon.show()
+			%AutoIcon.texture = sword_icon
 
 
 func set_icon_texture(new_icon: Texture2D):
@@ -71,6 +87,7 @@ func set_icon_texture(new_icon: Texture2D):
 		%TextureRect.texture = reload_texture
 		%CountLabel.hide()
 	else:
+		%AutoIcon.show()
 		%TextureRect.texture = new_icon
 
 

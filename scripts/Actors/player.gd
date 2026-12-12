@@ -341,7 +341,7 @@ func _on_skill_stack_component_emptied_stack() -> void:
 	if state == States.EXECUTING_STACK:
 		state = States.IDLE
 		%PlayerVisual.use_parent_material = true
-		end_turn()
+	end_turn()
 
 
 func _load_deck():

@@ -38,6 +38,9 @@ visible = false
 
 [node name="PossibilitiesSkillStrategy" parent="GridEntity/SkillStackComponent" index="9" unique_id=638108110 instance=ExtResource("3_netfx")]
 
+[node name="PossibilitiesSkillStrategy2" parent="GridEntity/SkillStackComponent" index="10" unique_id=1926893306 instance=ExtResource("3_netfx")]
+automatic_mode = 2
+
 [node name="HealthComponent" parent="GridEntity/UI" parent_id_path=PackedInt32Array(625960076, 306220155) index="0" unique_id=1357245310]
 max_health = 10
 

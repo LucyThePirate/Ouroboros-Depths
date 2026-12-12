@@ -37,7 +37,7 @@ func initialize(direction: Vector2i, grid_entity: GridEntity):
 		await get_tree().create_timer(0.05).timeout
 		if grid_entity and grid_entity.is_obstructed(grid_coords, false):
 			break
-		grid_entity.spawn_wall.emit(grid_coords, Tiles.Walls["boulder"])
+		Tiles.spawn_wall(grid_coords, "boulder")
 	explode_star(grid_coords, grid_entity, direction)
 
 
@@ -62,7 +62,7 @@ func explode_star(grid_coords, grid_entity, attack_direction):
 		):
 			grid_entity.hit(Global.entity_positions[check_coords])
 		else:
-			grid_entity.spawn_wall.emit(check_coords, Tiles.Walls["boulder"])
+			Tiles.spawn_wall(check_coords, "boulder")
 
 	exploded.emit()
 	finish_flying()

@@ -240,8 +240,6 @@ func _initialize_entities():
 func _initialize_entity(new_entity: GridEntity):
 	if new_entity.initialized:
 		return
-	new_entity.opened_door.connect(_open_door)
-	new_entity.pushed_object.connect(_push_tile)
 	new_entity.spawn_tile.connect(spawn_tile)
 	new_entity.spawn_wall.connect(spawn_wall)
 	new_entity.spawn_entity.connect(spawn_entity_from_creature.bind(new_entity))
@@ -385,16 +383,6 @@ func spawn_bogo_egg():
 	bogo_egg = spawn_entity(grid_coordinate, bogo_egg_scene)
 	bogo_egg.egg_died.connect(_on_bogo_timer_timeout)
 	bogo_egg.egg_timer_expired.connect(_on_bogo_timer_timeout)
-
-
-func _open_door(door_coords):
-	walls.set_cell(door_coords, -1)
-
-
-func _push_tile(tile_coords, direction):
-	if Global.entity_positions.has(tile_coords + direction):
-		return
-	Tiles.move_wall(tile_coords, tile_coords + direction)
 
 
 func spawn_tile(tile_coords, tile_data := [-1, Vector2i(-1, -1)]):

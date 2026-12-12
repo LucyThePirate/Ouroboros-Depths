@@ -37,11 +37,12 @@
 [ext_resource type="PackedScene" uid="uid://chy48clwymwbj" path="res://scenes/Generation/SetPieces/portal_set_piece.tscn" id="34_la6oa"]
 [ext_resource type="PackedScene" uid="uid://ds2f5kh22jhq4" path="res://scenes/Generation/SetPieces/whirlpool_set_piece.tscn" id="35_ledri"]
 [ext_resource type="PackedScene" uid="uid://ntnhhfkhje6j" path="res://scenes/Generation/SetPieces/chillin_on_the_couch_set_piece.tscn" id="36_73tu3"]
+[ext_resource type="PackedScene" uid="uid://dnx3lyaoo3vtk" path="res://scenes/Generation/SetPieces/stoned/we_be_the_liches_three.tscn" id="36_wfd0x"]
 
 [node name="IsaaclikeGenerationStrategy" type="Node2D" unique_id=678348038]
 script = ExtResource("1_tcb7u")
 number_of_set_pieces = 5
-set_pieces = Array[PackedScene]([ExtResource("3_7cerw"), ExtResource("2_yu7xt"), ExtResource("4_445n4"), ExtResource("5_741bn"), ExtResource("6_154c5"), ExtResource("7_mrka4"), ExtResource("8_mrka4"), ExtResource("9_fgfly"), ExtResource("10_12npv"), ExtResource("12_r26bt"), ExtResource("13_xjhvs"), ExtResource("14_wfmw7"), ExtResource("15_hwbqm"), ExtResource("16_s18cg"), ExtResource("17_a0xml"), ExtResource("18_k6prg"), ExtResource("19_2hfcj"), ExtResource("20_3mtk3"), ExtResource("21_hwbqm"), ExtResource("22_s18cg"), ExtResource("23_a0xml"), ExtResource("24_3mtk3"), ExtResource("25_3snae"), ExtResource("26_aoy3y"), ExtResource("26_us8s3"), ExtResource("27_d0lfk"), ExtResource("28_e164y"), ExtResource("30_wfd0x"), ExtResource("31_3k5qr"), ExtResource("32_la6oa"), ExtResource("33_3k5qr"), ExtResource("34_la6oa"), ExtResource("35_ledri"), ExtResource("36_73tu3")])
+set_pieces = Array[PackedScene]([ExtResource("3_7cerw"), ExtResource("2_yu7xt"), ExtResource("4_445n4"), ExtResource("5_741bn"), ExtResource("6_154c5"), ExtResource("7_mrka4"), ExtResource("8_mrka4"), ExtResource("9_fgfly"), ExtResource("10_12npv"), ExtResource("12_r26bt"), ExtResource("13_xjhvs"), ExtResource("14_wfmw7"), ExtResource("15_hwbqm"), ExtResource("16_s18cg"), ExtResource("17_a0xml"), ExtResource("18_k6prg"), ExtResource("19_2hfcj"), ExtResource("20_3mtk3"), ExtResource("21_hwbqm"), ExtResource("22_s18cg"), ExtResource("23_a0xml"), ExtResource("24_3mtk3"), ExtResource("25_3snae"), ExtResource("26_aoy3y"), ExtResource("26_us8s3"), ExtResource("27_d0lfk"), ExtResource("28_e164y"), ExtResource("30_wfd0x"), ExtResource("31_3k5qr"), ExtResource("32_la6oa"), ExtResource("33_3k5qr"), ExtResource("34_la6oa"), ExtResource("35_ledri"), ExtResource("36_73tu3"), ExtResource("36_wfd0x")])
 stairs_down_particle_scene = ExtResource("27_3snae")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1854172308]

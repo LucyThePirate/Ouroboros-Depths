@@ -18,6 +18,10 @@ challenge_rating = 3.0
 [node name="SpoutSkillStrategy" parent="GridEntity/SkillStackComponent" parent_id_path=PackedInt32Array(1162874930, 1500394995) index="11" unique_id=1163924449 instance=ExtResource("2_evdaw")]
 count = 9
 
+[node name="SpoutSkillStrategy2" parent="GridEntity/SkillStackComponent" parent_id_path=PackedInt32Array(1162874930, 1500394995) index="12" unique_id=1280093033 instance=ExtResource("2_evdaw")]
+count = 9
+automatic_mode = 3
+
 [node name="HealthComponent" parent="GridEntity/UI" parent_id_path=PackedInt32Array(1162874930, 306220155) index="0" unique_id=1357245310]
 max_health = 8
 

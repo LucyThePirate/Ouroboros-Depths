@@ -25,9 +25,9 @@ challenge_rating = 0.5
 
 [node name="SkillStackComponent" parent="GridEntity" index="1" unique_id=1500394995]
 visible = false
-max_stack_size = 2
 
 [node name="DashSkillStrategy" parent="GridEntity/SkillStackComponent" index="10" unique_id=347541059 instance=ExtResource("3_t7k5d")]
+count = 9
 
 [node name="HealthComponent" parent="GridEntity/UI" parent_id_path=PackedInt32Array(2059260571, 306220155) index="0" unique_id=1357245310]
 max_health = 4

@@ -118,16 +118,17 @@ stream_0/stream = ExtResource("6_2e0c6")
 [node name="SparkSkillStrategy" unique_id=1163924449 instance=ExtResource("1_0iqoy")]
 script = ExtResource("2_0se5w")
 spark_line_scene = ExtResource("3_2pqjf")
+skill_ID = 18
+automatic_mode = 1
 skill_name = "Spark"
 skill_desc = "Harness the power of static electricity to deliver nasty shocks!
 
 While executing, adjacent foes will take damage as you move. The order you queue Spark and movement skills in doesn't matter."
-skill_ID = 18
 
 [node name="Icon" parent="." index="0" unique_id=2096319184]
 texture = ExtResource("4_2ajgy")
 
-[node name="SparkLineVFX" type="Line2D" parent="." index="4" unique_id=1046810454]
+[node name="SparkLineVFX" type="Line2D" parent="." index="2" unique_id=1046810454]
 unique_name_in_owner = true
 visible = false
 self_modulate = Color(1, 1, 1, 0)
@@ -142,12 +143,12 @@ texture_mode = 2
 begin_cap_mode = 1
 end_cap_mode = 1
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="5" unique_id=597644313]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="3" unique_id=597644313]
 unique_name_in_owner = true
 root_node = NodePath("../SparkLineVFX")
 libraries/ = SubResource("AnimationLibrary_0vvwm")
 
-[node name="ZapSFX" type="AudioStreamPlayer2D" parent="." index="6" unique_id=433215106]
+[node name="ZapSFX" type="AudioStreamPlayer2D" parent="." index="4" unique_id=433215106]
 unique_name_in_owner = true
 stream = SubResource("AudioStreamRandomizer_0vvwm")
 volume_db = 5.31

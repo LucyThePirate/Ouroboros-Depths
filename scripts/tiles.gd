@@ -151,6 +151,9 @@ func is_obstructed(coords) -> bool:
 
 
 func spawn_floor(coords, material := "nothing"):
+	var floor_data = Global.floors.get_cell_tile_data(coords)
+	if floor_data and floor_data.get_custom_data("indestructable"):
+		return
 	if material in Floors.keys():
 		Global.floors.set_cell(coords, Tiles.Floors[material][0], Tiles.Floors[material][1])
 	elif material == "nothing":
@@ -160,6 +163,9 @@ func spawn_floor(coords, material := "nothing"):
 
 
 func spawn_wall(coords, material := "nothing"):
+	var wall_data = Global.walls.get_cell_tile_data(coords)
+	if wall_data and wall_data.get_custom_data("indestructable"):
+		return
 	if material in Walls.keys():
 		Global.walls.set_cell(coords, Tiles.Walls[material][0], Tiles.Walls[material][1])
 	elif material == "nothing":
@@ -222,3 +228,15 @@ func play_destruction_sound(grid_coords: Vector2i):
 			audio2D.stream = preload("uid://bcbr16vlo12fi")
 	audio2D.play()
 	audio2D.finished.connect(audio2D.queue_free)
+
+
+func open_door(grid_coords: Vector2i):
+	play_destruction_sound(grid_coords)
+	Global.walls.set_cell(grid_coords, -1)
+
+
+func push_tile(grid_coords: Vector2i, direction: Vector2i):
+	play_thump_sound(grid_coords)
+	if Global.entity_positions.has(grid_coords + direction):
+		return
+	move_wall(grid_coords, grid_coords + direction)

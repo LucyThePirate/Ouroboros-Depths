@@ -103,7 +103,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_eh175")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }, {
@@ -111,7 +111,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_i2kmx")
 }],
-"loop": true,
+"loop": 1,
 "name": &"new_animation",
 "speed": 5.0
 }]
@@ -163,6 +163,9 @@ stream_0/stream = ExtResource("6_l2vfv")
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_okq67"]
 shader = ExtResource("6_2df31")
 shader_parameter/bg_color = Color(0, 0, 0, 1)
+shader_parameter/big_star_prob = 0.1
+shader_parameter/small_star_prob = 0.004
+shader_parameter/flicker_freq = 5.0
 
 [sub_resource type="Animation" id="Animation_3ynmf"]
 resource_name = "Impact"

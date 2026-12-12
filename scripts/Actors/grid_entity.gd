@@ -140,14 +140,14 @@ func move(
 	var wall_data = Global.walls.get_cell_tile_data(new_coords)
 	if wall_data and not can_walk_through_walls:
 		if wall_data.get_custom_data("is_door"):
-			Tiles.play_destruction_sound(new_coords)
+			Tiles.open_door(new_coords)
 			opened_door.emit(new_coords)
 			moved.emit(old_coords, old_coords)
 			thumped.emit(old_coords, new_coords)
 			performed_action.emit()
 			return false
 		if wall_data.get_custom_data("is_pushable"):
-			Tiles.play_thump_sound(new_coords)
+			Tiles.push_tile(new_coords, direction)
 			pushed_object.emit(new_coords, direction)
 			moved.emit(old_coords, old_coords)
 			thumped.emit(old_coords, new_coords)
@@ -178,7 +178,7 @@ func move(
 
 
 func walk(direction: Vector2i, safe_walk_entities := false, safe_walk_pits := false) -> bool:
-	var move_successful = move(direction, safe_walk_entities, safe_walk_pits)
+	var move_successful = move(direction, safe_walk_entities, safe_walk_pits, true)
 	if move_successful:
 		walked.emit(direction)
 	return move_successful
