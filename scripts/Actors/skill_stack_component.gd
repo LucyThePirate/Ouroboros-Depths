@@ -308,6 +308,8 @@ func use_skill(direction: Vector2i, skill: SkillStrategy):
 
 
 func use_skill_on_hurt(attacker: GridEntity, _damage_amount, skill: SkillStrategy):
+	if not grid_entity.is_alive():
+		return
 	var direction = attacker.grid_coords - grid_entity.grid_coords
 	use_skill(direction, skill)
 

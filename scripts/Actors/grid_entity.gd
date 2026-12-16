@@ -326,8 +326,20 @@ func _on_hit(attacker, damage := 1):
 		last_hit_by = attacker
 		damage = status_component.modify_incoming_damage(damage)
 		health_component.deal_damage(damage)
-		if $Hit:
-			$Hit.play()
+		var audio2D = AudioStreamPlayer2D.new()
+		audio2D.global_position = global_position
+		audio2D.bus = "SFX"
+		audio2D.volume_db = 7.9
+		get_tree().current_scene.add_child(audio2D)
+		match true:
+			_ when damage <= 1:
+				audio2D.stream = preload("uid://dosciq8dj5usl")  # punch_hit_light.tres
+			_ when damage > 1 && damage <= 2:
+				audio2D.stream = preload("uid://2fur0mivnjub")  # meaty_slap_hit_medium.tres
+			_:
+				audio2D.stream = preload("uid://72s7l3iptt21")  # heavy_slam_heavy_hit.tres
+		audio2D.play()
+		audio2D.finished.connect(audio2D.queue_free)
 		hurt.emit(attacker, damage)
 
 

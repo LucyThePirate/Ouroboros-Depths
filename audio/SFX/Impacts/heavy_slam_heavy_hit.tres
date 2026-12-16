@@ -1,0 +1,14 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://72s7l3iptt21"]
+
+[ext_resource type="AudioStream" uid="uid://ddnabjdfxcn27" path="res://audio/SFX/Impacts/heavy_slam1.ogg" id="1_aqi65"]
+[ext_resource type="AudioStream" uid="uid://88wquec2iijj" path="res://audio/SFX/Impacts/heavy_slam2.ogg" id="2_o4xd3"]
+[ext_resource type="AudioStream" uid="uid://pktrlfvsa4to" path="res://audio/SFX/Impacts/heavy_slam3.ogg" id="3_r37eg"]
+[ext_resource type="AudioStream" uid="uid://bo57yld12o81s" path="res://audio/SFX/Impacts/heavy_slam5.ogg" id="4_m53h7"]
+
+[resource]
+random_pitch = 1.0656005
+streams_count = 4
+stream_0/stream = ExtResource("1_aqi65")
+stream_1/stream = ExtResource("2_o4xd3")
+stream_2/stream = ExtResource("3_r37eg")
+stream_3/stream = ExtResource("4_m53h7")

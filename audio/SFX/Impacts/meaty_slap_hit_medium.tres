@@ -1,0 +1,14 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://2fur0mivnjub"]
+
+[ext_resource type="AudioStream" uid="uid://758py1lpfio3" path="res://audio/SFX/Impacts/meaty_slap1.ogg" id="1_q41ny"]
+[ext_resource type="AudioStream" uid="uid://c3tmfhypruk1o" path="res://audio/SFX/Impacts/meaty_slap2.ogg" id="2_q8yym"]
+[ext_resource type="AudioStream" uid="uid://w1kfst0grlfy" path="res://audio/SFX/Impacts/meaty_slap3.ogg" id="3_qvp81"]
+[ext_resource type="AudioStream" uid="uid://dol3fnpx3ehju" path="res://audio/SFX/Impacts/meaty_slap4.ogg" id="4_3rua3"]
+
+[resource]
+random_pitch = 1.0656005
+streams_count = 4
+stream_0/stream = ExtResource("1_q41ny")
+stream_1/stream = ExtResource("2_q8yym")
+stream_2/stream = ExtResource("3_qvp81")
+stream_3/stream = ExtResource("4_3rua3")

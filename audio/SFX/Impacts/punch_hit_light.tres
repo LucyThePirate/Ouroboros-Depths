@@ -1,0 +1,12 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://dosciq8dj5usl"]
+
+[ext_resource type="AudioStream" uid="uid://duevq7vgf28ks" path="res://audio/SFX/Impacts/Punch1.ogg" id="1_kwpkc"]
+[ext_resource type="AudioStream" uid="uid://b1nmnkp41rdqr" path="res://audio/SFX/Impacts/Punch2.ogg" id="2_2eddm"]
+[ext_resource type="AudioStream" uid="uid://c4iuvy3r2whs6" path="res://audio/SFX/Impacts/Punch3.ogg" id="3_rg6au"]
+
+[resource]
+random_pitch = 1.1
+streams_count = 3
+stream_0/stream = ExtResource("1_kwpkc")
+stream_1/stream = ExtResource("2_2eddm")
+stream_2/stream = ExtResource("3_rg6au")

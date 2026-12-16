@@ -6,18 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://bn5ri0qp1ncea" path="res://scenes/actors/status_manager_component.tscn" id="21_jyxbn"]
 [ext_resource type="PackedScene" uid="uid://bd85kao70uoy4" path="res://scenes/actors/skill_stack_component.tscn" id="22_off3y"]
 [ext_resource type="PackedScene" uid="uid://canci4neobys2" path="res://scenes/actors/turn_component.tscn" id="23_rfqsp"]
-[ext_resource type="AudioStream" uid="uid://duevq7vgf28ks" path="res://audio/SFX/Misc/Punch1.ogg" id="23_s0jro"]
-[ext_resource type="AudioStream" uid="uid://b1nmnkp41rdqr" path="res://audio/SFX/Misc/Punch2.ogg" id="24_8uxk8"]
-[ext_resource type="AudioStream" uid="uid://c4iuvy3r2whs6" path="res://audio/SFX/Misc/Punch3.ogg" id="25_fec15"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jo564"]
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_j0r3c"]
-random_pitch = 1.1
-streams_count = 3
-stream_0/stream = ExtResource("23_s0jro")
-stream_1/stream = ExtResource("24_8uxk8")
-stream_2/stream = ExtResource("25_fec15")
 
 [node name="GridEntity" type="CharacterBody2D" unique_id=2058875871 groups=["GridEntity"]]
 top_level = true
@@ -52,13 +42,7 @@ offset_top = 80.0
 offset_right = 300.0
 offset_bottom = 180.0
 scale = Vector2(1, 1)
-mouse_filter = 2
 use_top_left = true
-
-[node name="Hit" type="AudioStreamPlayer2D" parent="." unique_id=1089424246]
-stream = SubResource("AudioStreamRandomizer_j0r3c")
-volume_db = 7.971
-bus = &"SFX"
 
 [node name="InfoButton" type="Button" parent="." unique_id=399282758]
 self_modulate = Color(1, 1, 1, 0)
