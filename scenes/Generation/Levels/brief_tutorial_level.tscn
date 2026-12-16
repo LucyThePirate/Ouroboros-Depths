@@ -5,7 +5,8 @@
 [ext_resource type="Theme" uid="uid://dsnesst3y61ol" path="res://resources/default_theme.tres" id="3_hcg1l"]
 [ext_resource type="PackedScene" uid="uid://cp6erui8kemoj" path="res://scenes/actors/Creatures/rat/rat_creature.tscn" id="4_eenxc"]
 [ext_resource type="PackedScene" uid="uid://dnbon7l7p7jj0" path="res://scenes/Generation/StairsDownParticles/stairs_down_particles.tscn" id="5_6o4vo"]
-[ext_resource type="PackedScene" uid="uid://0hj12q8mhwp3" path="res://scenes/actors/Creatures/rat/delete_rat_creature.tscn" id="6_7pfdq"]
+[ext_resource type="PackedScene" uid="uid://ciyn4wqn36ytl" path="res://scenes/actors/Creatures/swarmer/swarmer_creature.tscn" id="7_5typl"]
+[ext_resource type="PackedScene" uid="uid://bl0k6pu66uwb3" path="res://scenes/actors/Creatures/glirek/glirek_creature.tscn" id="7_l3i8f"]
 
 [node name="BriefTutorialLevel" unique_id=1347246317 instance=ExtResource("1_b4alt")]
 continually_spawn_creatures = false
@@ -47,14 +48,16 @@ position = Vector2(750, 550)
 [node name="StairsDownParticles" parent="." index="10" unique_id=549546267 instance=ExtResource("5_6o4vo")]
 position = Vector2(950, 859)
 
-[node name="DeleteRatCreature" parent="." index="11" unique_id=1979177944 instance=ExtResource("6_7pfdq")]
-position = Vector2(-3450, 1750)
-
-[node name="DeleteRatCreature2" parent="." index="12" unique_id=1512379248 instance=ExtResource("6_7pfdq")]
-position = Vector2(-3450, 1650)
-
-[node name="DeleteRatCreature3" parent="." index="13" unique_id=793465949 instance=ExtResource("6_7pfdq")]
+[node name="GlirekCreature" parent="." index="11" unique_id=256791333 instance=ExtResource("7_l3i8f")]
 position = Vector2(-3450, 1550)
 
-[node name="DeleteRatCreature4" parent="." index="14" unique_id=1098595469 instance=ExtResource("6_7pfdq")]
+[node name="GlirekCreature2" parent="." index="12" unique_id=1244164068 instance=ExtResource("7_l3i8f")]
 position = Vector2(-3550, 1650)
+
+[node name="GlirekCreature3" parent="." index="13" unique_id=1899400905 instance=ExtResource("7_l3i8f")]
+position = Vector2(-3350, 1650)
+
+[node name="GlirekCreature4" parent="." index="14" unique_id=2066719603 instance=ExtResource("7_l3i8f")]
+position = Vector2(-3450, 1750)
+
+[node name="SwarmerCreature" parent="." index="15" unique_id=432879213 instance=ExtResource("7_5typl")]

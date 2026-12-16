@@ -2,7 +2,126 @@
 
 [ext_resource type="PackedScene" uid="uid://bcpo4dfcq62k2" path="res://scenes/actors/Strategies/Skill/base_skill_strategy.tscn" id="1_p5hq1"]
 [ext_resource type="Script" uid="uid://ljt41cwkhhd4" path="res://scenes/actors/Strategies/Skill/impale/impale_skill_strategy.gd" id="2_3w7tj"]
-[ext_resource type="Texture2D" uid="uid://drm5k3yo815hu" path="res://textures/ui/Arrow.png" id="3_4wy3u"]
+[ext_resource type="Texture2D" uid="uid://cod6vjpcywrcd" path="res://textures/skills/Impale/impale-skill.png" id="3_4wy3u"]
+[ext_resource type="Texture2D" uid="uid://dm30svi6kufda" path="res://textures/skills/Impale/impale-sword.png" id="4_8atl2"]
+[ext_resource type="AudioStream" uid="uid://bnaqopoyv38sc" path="res://audio/SFX/Skills/zelda sword zap.wav" id="5_gx54h"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gx54h"]
+atlas = ExtResource("4_8atl2")
+region = Rect2(77, 166, 77, 166)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h4257"]
+atlas = ExtResource("4_8atl2")
+region = Rect2(0, 166, 77, 166)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uraky"]
+atlas = ExtResource("4_8atl2")
+region = Rect2(77, 0, 77, 166)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f5d5e"]
+atlas = ExtResource("4_8atl2")
+region = Rect2(0, 0, 77, 166)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_532wb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gx54h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h4257")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uraky")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f5d5e")
+}],
+"loop": 2,
+"name": &"sword",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_8atl2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SwordSprite:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SwordSprite:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_h4257"]
+random_pitch = 1.0656005
+streams_count = 1
+stream_0/stream = ExtResource("5_gx54h")
+
+[sub_resource type="Animation" id="Animation_gx54h"]
+resource_name = "sword_appear"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SwordSprite:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335, 0.73333335, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SwordSprite:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "audio"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SwordSprite/SwordZap")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": SubResource("AudioStreamRandomizer_h4257")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/2/use_blend = true
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h4257"]
+_data = {
+&"RESET": SubResource("Animation_8atl2"),
+&"sword_appear": SubResource("Animation_gx54h")
+}
 
 [node name="ImpaleSkillStrategy" unique_id=1163924449 instance=ExtResource("1_p5hq1")]
 script = ExtResource("2_3w7tj")
@@ -15,3 +134,21 @@ skill_desc = "The user runs a heavy blade or spear through up to 3 targets, deal
 
 [node name="Icon" parent="." index="0" unique_id=2096319184]
 texture = ExtResource("3_4wy3u")
+
+[node name="SwordSprite" type="AnimatedSprite2D" parent="." index="2" unique_id=1977891057]
+unique_name_in_owner = true
+visible = false
+top_level = true
+sprite_frames = SubResource("SpriteFrames_532wb")
+animation = &"sword"
+frame_progress = 0.04738082
+speed_scale = 3.0
+offset = Vector2(3, -61)
+
+[node name="SwordZap" type="AudioStreamPlayer2D" parent="SwordSprite" index="0" unique_id=1197036109]
+scale = Vector2(1.18752, 1.18752)
+bus = &"SFX"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="3" unique_id=2115727250]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_h4257")

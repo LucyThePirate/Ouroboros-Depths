@@ -164,14 +164,26 @@ func spawn_floor(coords, material := "nothing"):
 
 func spawn_wall(coords, material := "nothing"):
 	var wall_data = Global.walls.get_cell_tile_data(coords)
+	var existing_tile = Global.floors.get_cell_tile_data(coords)
 	if wall_data and wall_data.get_custom_data("indestructable"):
 		return
-	if material in Walls.keys():
-		Global.walls.set_cell(coords, Tiles.Walls[material][0], Tiles.Walls[material][1])
-	elif material == "nothing":
-		Global.walls.set_cell(coords, -1)
+	if not existing_tile:
+		Global.floors.set_cell(coords, Tiles.Floors["dirt"][0], Tiles.Floors["dirt"][1])
+	elif (
+		existing_tile.get_custom_data("is_liquid")
+		and not existing_tile.get_custom_data("indestructable")
+	):
+		Global.floors.set_cell(coords, Tiles.Floors["dirt"][0], Tiles.Floors["dirt"][1])
+		var splashVFX = boulder_splash_vfx.instantiate()
+		Global.walls.add_child(splashVFX)
+		splashVFX.global_position = Global.floors.map_to_local(coords)
 	else:
-		Global.walls.set_cell(coords, Tiles.Walls["stone"][0], Tiles.Walls["stone"][1])
+		if material in Walls.keys():
+			Global.walls.set_cell(coords, Tiles.Walls[material][0], Tiles.Walls[material][1])
+		elif material == "nothing":
+			Global.walls.set_cell(coords, -1)
+		else:
+			Global.walls.set_cell(coords, Tiles.Walls["stone"][0], Tiles.Walls["stone"][1])
 
 
 func play_walk_sound(grid_coords: Vector2i):

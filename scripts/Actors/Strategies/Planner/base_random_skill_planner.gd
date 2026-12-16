@@ -26,7 +26,7 @@ func queue_random_skill() -> bool:
 	var skill_number = -1
 	for skill in stack_component.hand as Array[SkillStrategy]:
 		skill_number += 1
-		if not skill:
+		if not skill or skill.current_count <= 0:
 			continue
 		if not is_appropriate_time_to_use_skill(skill):
 			continue
@@ -49,7 +49,7 @@ func has_queueable_skill() -> bool:
 			continue
 		if not is_appropriate_time_to_use_skill(skill):
 			continue
-		if skill.current_in_stack < skill.max_per_stack:
+		if skill.current_count > 0:
 			return true
 	return false
 

@@ -41,6 +41,15 @@ automatic_mode = 2
 
 [node name="ImpaleSkillStrategy" parent="." unique_id=2066077525 instance=ExtResource("7_oas7w")]
 layout_mode = 0
+count = 6
+
+[node name="ImpaleSkillStrategy2" parent="." unique_id=854723210 instance=ExtResource("7_oas7w")]
+layout_mode = 0
+count = 6
+
+[node name="ImpaleSkillStrategy3" parent="." unique_id=1023322230 instance=ExtResource("7_oas7w")]
+layout_mode = 0
+count = 6
 
 [node name="StompSkillStrategy" parent="." unique_id=1440495377 instance=ExtResource("8_oas7w")]
 layout_mode = 0

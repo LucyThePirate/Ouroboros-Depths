@@ -48,6 +48,7 @@ enum Species {
 	SWARMER,
 	FALSE_WALL,
 	SIR_GEIS,
+	GLIREK,
 }
 @export var species_type := Species.DEFAULT
 @export var creature_name := "Default Entity"

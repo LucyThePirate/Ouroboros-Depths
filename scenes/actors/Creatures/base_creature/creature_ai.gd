@@ -179,8 +179,8 @@ func get_direction_towards(
 
 
 func pursue_entity(entity: GridEntity) -> Vector2i:
-	#if move_when_aggro and (randf() > 0.5 or in_darkness):
-	if move_when_aggro and (in_darkness):
+	if move_when_aggro and (randf() > 0.5 or in_darkness):
+		#if move_when_aggro and (in_darkness):
 		return get_direction_towards(entity, false, true)
 	else:
 		intent = random_skill_planner.make_plan(grid_entity, angry_at)
@@ -189,7 +189,7 @@ func pursue_entity(entity: GridEntity) -> Vector2i:
 		#stack_component.preview_executing_stack(intent == "Execute Stack")
 		if intent == "Execute Stack":
 			if visual:
-				visual.use_parent_material = false
+				#visual.use_parent_material = false
 				if visual.has_method("set_charging"):
 					visual.set_charging(true)
 

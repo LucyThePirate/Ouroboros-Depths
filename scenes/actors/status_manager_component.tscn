@@ -7,11 +7,13 @@ custom_minimum_size = Vector2(41.94, 12.64)
 offset_right = 7.0
 offset_bottom = 15.78
 scale = Vector2(3.8355973, 3.8355973)
+mouse_filter = 2
 script = ExtResource("1_lqbe1")
 
 [node name="StatusBar" type="HFlowContainer" parent="." unique_id=961604806]
 custom_minimum_size = Vector2(300, 100)
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/h_separation = 4
 theme_override_constants/v_separation = 4
 alignment = 1

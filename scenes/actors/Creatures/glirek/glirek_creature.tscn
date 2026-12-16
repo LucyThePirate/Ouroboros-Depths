@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://bl0k6pu66uwb3"]
+
+[ext_resource type="PackedScene" uid="uid://dnwm511b35g76" path="res://scenes/actors/Creatures/base_creature/base_creature.tscn" id="1_7rdh5"]
+[ext_resource type="Shader" uid="uid://bly0nak212gaf" path="res://textures/shaders/random_displacement.gdshader" id="2_1237s"]
+[ext_resource type="PackedScene" uid="uid://db3bk0lgv61c3" path="res://scenes/actors/Strategies/Skill/harpoon/harpoon_skill_strategy.tscn" id="2_hx5fe"]
+[ext_resource type="Texture2D" uid="uid://b423avd2y8etl" path="res://textures/creatures/Glirek/glirek.png" id="2_kl753"]
+[ext_resource type="PackedScene" uid="uid://bhpfqggev8w1g" path="res://scenes/actors/Strategies/Skill/impale/impale_skill_strategy.tscn" id="3_4jvco"]
+[ext_resource type="Texture2D" uid="uid://birh1kmdax58o" path="res://textures/creatures/Glirek/glirek_light.png" id="3_1237s"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7rdh5"]
+shader = ExtResource("2_1237s")
+shader_parameter/interval = 0.5
+shader_parameter/timeDelay = 0.0
+shader_parameter/intensity = 1.0
+shader_parameter/seed = 42.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_532wb"]
+blend_mode = 1
+
+[node name="GlirekCreature" unique_id=707297936 node_paths=PackedStringArray("visual") instance=ExtResource("1_7rdh5")]
+visual = NodePath("BodySprite")
+
+[node name="GridEntity" parent="." index="0" unique_id=1162874930]
+species_type = 18
+creature_name = "Glirek"
+species_desc = "A hulking automaton with razor-sharp digits glares at you.
+
+There are the well-known three laws of robotics. \"A robot may not cause harm to a human, nor allow harm to happen through inaction,\" etcetera.
+
+There is also a lesser-known fourth law, which states that \"should any of the first three laws be broken, the robot's eyes should light up bright-red to indicate its evil nature.\"
+
+Guess which is the singular law of robotics the Glirek obeys?
+
+Author commentary:
+The Glirek! This was a creature I designed way back in high-school. It is partialy inspired by the deadly Iron Golems from Jeff Lait's POWDER roguelike. The texture is even pulled directly from my old sketchbook!"
+soul_count = 15
+challenge_rating = 15.0
+
+[node name="HarpoonSkillStrategy" parent="GridEntity/SkillStackComponent" parent_id_path=PackedInt32Array(1162874930, 1500394995) index="11" unique_id=1163924449 instance=ExtResource("2_hx5fe")]
+count = 9
+
+[node name="ImpaleSkillStrategy" parent="GridEntity/SkillStackComponent" parent_id_path=PackedInt32Array(1162874930, 1500394995) index="12" unique_id=731944857 instance=ExtResource("3_4jvco")]
+automatic_mode = 3
+
+[node name="HealthComponent" parent="GridEntity/UI" parent_id_path=PackedInt32Array(1162874930, 306220155) index="0" unique_id=1357245310]
+max_health = 30
+
+[node name="BodySprite" type="Sprite2D" parent="." index="6" unique_id=1011511599]
+material = SubResource("ShaderMaterial_7rdh5")
+texture = ExtResource("2_kl753")
+offset = Vector2(0, -52.085)
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="BodySprite" index="0" unique_id=1303359783]
+remote_path = NodePath("../../LightSprite")
+
+[node name="LightSprite" type="Sprite2D" parent="." index="7" unique_id=1196792360]
+top_level = true
+z_index = 20
+material = SubResource("CanvasItemMaterial_532wb")
+texture = ExtResource("3_1237s")
+offset = Vector2(0, -52.085)
+
+[editable path="GridEntity"]
