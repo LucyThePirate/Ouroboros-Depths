@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://bbtfqmdf45jno"]
+
+[ext_resource type="PackedScene" uid="uid://bcpo4dfcq62k2" path="res://scenes/actors/Strategies/Skill/base_skill_strategy.tscn" id="1_o01fb"]
+[ext_resource type="Script" uid="uid://dsh8krx8k6ue5" path="res://scenes/actors/Strategies/Skill/vent_steam/vent_steam_skill_strategy.gd" id="2_12akl"]
+[ext_resource type="Texture2D" uid="uid://cuj851dc21lhv" path="res://textures/effects/shockwave.jpeg" id="2_j20ov"]
+[ext_resource type="Texture2D" uid="uid://cc5wqimapncm6" path="res://textures/Light.png" id="4_12akl"]
+
+[sub_resource type="Curve" id="Curve_tgcjb"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.042735048, 1), 0.0, 0.0, 0, 0, Vector2(0.7307693, 0.49438208), -0.39438197, -0.39438197, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_wn4an"]
+curve = SubResource("Curve_tgcjb")
+
+[sub_resource type="Gradient" id="Gradient_wn4an"]
+colors = PackedColorArray(1, 0.8980392, 0.78039217, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_j20ov"]
+gradient = SubResource("Gradient_wn4an")
+
+[sub_resource type="Curve" id="Curve_gkp4v"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.82051283, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_12akl"]
+curve = SubResource("Curve_gkp4v")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_532wb"]
+lifetime_randomness = 0.06
+particle_flag_disable_z = true
+direction = Vector3(0, 0, 0)
+spread = 180.0
+initial_velocity_min = 53.98
+initial_velocity_max = 53.98
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_12akl")
+color_initial_ramp = SubResource("GradientTexture1D_j20ov")
+alpha_curve = SubResource("CurveTexture_wn4an")
+
+[node name="VentSteamSkillStrategy" unique_id=1163924449 instance=ExtResource("1_o01fb")]
+script = ExtResource("2_12akl")
+skill_ID = 25
+rarity = 2
+automatic_mode = 2
+skill_name = "Vent Steam"
+
+[node name="Icon" parent="." index="0" unique_id=2096319184]
+texture = ExtResource("2_j20ov")
+
+[node name="SteamParticles" type="GPUParticles2D" parent="." index="2" unique_id=488547994]
+unique_name_in_owner = true
+emitting = false
+amount = 24
+texture = ExtResource("4_12akl")
+lifetime = 3.95
+one_shot = true
+speed_scale = 4.22
+explosiveness = 0.6
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_532wb")

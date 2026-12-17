@@ -39,6 +39,7 @@ enum SkillIDs {
 	SHIFT,
 	SPOUT,
 	IMPALE,
+	VENT_STEAM
 }
 
 @export_category("Base Stats")

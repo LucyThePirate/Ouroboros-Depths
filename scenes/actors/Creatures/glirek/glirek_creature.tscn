@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://b423avd2y8etl" path="res://textures/creatures/Glirek/glirek.png" id="2_kl753"]
 [ext_resource type="PackedScene" uid="uid://bhpfqggev8w1g" path="res://scenes/actors/Strategies/Skill/impale/impale_skill_strategy.tscn" id="3_4jvco"]
 [ext_resource type="Texture2D" uid="uid://birh1kmdax58o" path="res://textures/creatures/Glirek/glirek_light.png" id="3_1237s"]
+[ext_resource type="PackedScene" uid="uid://bbtfqmdf45jno" path="res://scenes/actors/Strategies/Skill/vent_steam/vent_steam_skill_strategy.tscn" id="4_4jvco"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7rdh5"]
 shader = ExtResource("2_1237s")
@@ -41,6 +42,8 @@ count = 9
 
 [node name="ImpaleSkillStrategy" parent="GridEntity/SkillStackComponent" parent_id_path=PackedInt32Array(1162874930, 1500394995) index="12" unique_id=731944857 instance=ExtResource("3_4jvco")]
 automatic_mode = 3
+
+[node name="VentSteamSkillStrategy" parent="GridEntity/SkillStackComponent" parent_id_path=PackedInt32Array(1162874930, 1500394995) index="13" unique_id=625957938 instance=ExtResource("4_4jvco")]
 
 [node name="HealthComponent" parent="GridEntity/UI" parent_id_path=PackedInt32Array(1162874930, 306220155) index="0" unique_id=1357245310]
 max_health = 30

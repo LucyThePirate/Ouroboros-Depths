@@ -21,6 +21,7 @@ extends Node
 @onready var emerald_wall_tile := [2, Vector2i(7, 6)]
 @onready var love_wall_tile := [2, Vector2i(0, 8)]
 @onready var amethyst_wall_tile := [2, Vector2i(9, 6)]
+@onready var steam_wall_tile := [2, Vector2i(4, 8), 1]
 
 @onready var grass_floor_tile := [3, Vector2i(1, 3)]
 @onready var stone_floor_tile := [2, Vector2i(0, 1)]
@@ -74,7 +75,9 @@ extends Node
 	"love": love_wall_tile,
 	"emerald": emerald_wall_tile,
 	"amethyst": amethyst_wall_tile,
+	"steam": steam_wall_tile,
 }
+
 #endregion
 
 
@@ -184,6 +187,15 @@ func spawn_wall(coords, material := "nothing"):
 			Global.walls.set_cell(coords, -1)
 		else:
 			Global.walls.set_cell(coords, Tiles.Walls["stone"][0], Tiles.Walls["stone"][1])
+
+
+func spawn_steam(coords):
+	var wall_data = Global.walls.get_cell_tile_data(coords)
+	if wall_data and wall_data.get_custom_data("indestructable"):
+		return
+	Global.walls.set_cell(
+		coords, Tiles.Walls["steam"][0], Tiles.Walls["steam"][1], Tiles.Walls["steam"][2]
+	)
 
 
 func play_walk_sound(grid_coords: Vector2i):

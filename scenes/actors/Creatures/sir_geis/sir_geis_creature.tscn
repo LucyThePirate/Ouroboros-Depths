@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dnwm511b35g76" path="res://scenes/actors/Creatures/base_creature/base_creature.tscn" id="1_fpsyi"]
 [ext_resource type="Texture2D" uid="uid://dm1cr4gsvnxdh" path="res://textures/creatures/sir_geis.png" id="2_ayj5y"]
 [ext_resource type="PackedScene" uid="uid://bi4e0jnvsgoq7" path="res://scenes/actors/Strategies/Skill/spout/spout_skill_strategy.tscn" id="2_evdaw"]
+[ext_resource type="PackedScene" uid="uid://bbtfqmdf45jno" path="res://scenes/actors/Strategies/Skill/vent_steam/vent_steam_skill_strategy.tscn" id="3_evdaw"]
 
 [node name="SirGeisCreature" unique_id=707297936 node_paths=PackedStringArray("visual") instance=ExtResource("1_fpsyi")]
 visual = NodePath("Sprite2D")
@@ -21,6 +22,8 @@ count = 9
 [node name="SpoutSkillStrategy2" parent="GridEntity/SkillStackComponent" parent_id_path=PackedInt32Array(1162874930, 1500394995) index="12" unique_id=1280093033 instance=ExtResource("2_evdaw")]
 count = 9
 automatic_mode = 3
+
+[node name="VentSteamSkillStrategy" parent="GridEntity/SkillStackComponent" parent_id_path=PackedInt32Array(1162874930, 1500394995) index="13" unique_id=1504588158 instance=ExtResource("3_evdaw")]
 
 [node name="HealthComponent" parent="GridEntity/UI" parent_id_path=PackedInt32Array(1162874930, 306220155) index="0" unique_id=1357245310]
 max_health = 8
